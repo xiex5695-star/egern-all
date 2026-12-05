@@ -1,35 +1,33 @@
 # 局域网规则 (LAN)
-# 私网/保留/特殊地址直连，另含 .local .lan home.arpa
-# 格式: Loon / Surge / Egern 纯文本规则集 (一行一条)
-
-# ===== IPv4 私网 =====
-IP-CIDR,10.0.0.0/8,DIRECT
-IP-CIDR,172.16.0.0/12,DIRECT
-IP-CIDR,192.168.0.0/16,DIRECT
-
-# ===== IPv4 特殊地址 =====
-IP-CIDR,127.0.0.0/8,DIRECT
-IP-CIDR,169.254.0.0/16,DIRECT
-IP-CIDR,0.0.0.0/8,DIRECT
-IP-CIDR,100.64.0.0/10,DIRECT
-IP-CIDR,192.0.0.0/24,DIRECT
-IP-CIDR,192.0.2.0/24,DIRECT
-IP-CIDR,192.88.99.0/24,DIRECT
-IP-CIDR,198.18.0.0/15,DIRECT
-IP-CIDR,198.51.100.0/24,DIRECT
-IP-CIDR,203.0.113.0/24,DIRECT
-IP-CIDR,224.0.0.0/4,DIRECT
-IP-CIDR,240.0.0.0/4,DIRECT
-IP-CIDR,255.255.255.255/32,DIRECT
-
-# ===== IPv6 私网/特殊 =====
-IP-CIDR,::1/128,DIRECT
-IP-CIDR,fc00::/7,DIRECT
-IP-CIDR,fe80::/10,DIRECT
-IP-CIDR,ff00::/8,DIRECT
+# 私网/保留/特殊地址与本地域名（规范 Rule Set 格式，无策略后缀，含 no-resolve 与 IP-CIDR6）
 
 # ===== 本地域名 =====
-DOMAIN-SUFFIX,local,DIRECT
-DOMAIN-SUFFIX,lan,DIRECT
-DOMAIN-SUFFIX,home.arpa,DIRECT
-DOMAIN-SUFFIX,invalid,DIRECT
+DOMAIN-SUFFIX,local
+DOMAIN-SUFFIX,lan
+DOMAIN-SUFFIX,home.arpa
+DOMAIN-SUFFIX,localhost
+DOMAIN-SUFFIX,invalid
+
+# ===== IPv4 私网与特殊地址 =====
+IP-CIDR,10.0.0.0/8,no-resolve
+IP-CIDR,172.16.0.0/12,no-resolve
+IP-CIDR,192.168.0.0/16,no-resolve
+IP-CIDR,127.0.0.0/8,no-resolve
+IP-CIDR,169.254.0.0/16,no-resolve
+IP-CIDR,0.0.0.0/8,no-resolve
+IP-CIDR,100.64.0.0/10,no-resolve
+IP-CIDR,192.0.0.0/24,no-resolve
+IP-CIDR,192.0.2.0/24,no-resolve
+IP-CIDR,192.88.99.0/24,no-resolve
+IP-CIDR,198.18.0.0/15,no-resolve
+IP-CIDR,198.51.100.0/24,no-resolve
+IP-CIDR,203.0.113.0/24,no-resolve
+IP-CIDR,224.0.0.0/4,no-resolve
+IP-CIDR,240.0.0.0/4,no-resolve
+IP-CIDR,255.255.255.255/32,no-resolve
+
+# ===== IPv6 私网与特殊地址 =====
+IP-CIDR6,::1/128,no-resolve
+IP-CIDR6,fc00::/7,no-resolve
+IP-CIDR6,fe80::/10,no-resolve
+IP-CIDR6,ff00::/8,no-resolve

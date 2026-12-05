@@ -1,0 +1,75 @@
+# NAME: TikTok
+# AUTHOR: MultiClientProxyCore
+# REPO: https://github.com/Valiumlove/MultiClientProxyCore
+# SITE: https://lanxu-space.pages.dev
+# UPDATED: 2026-12-04 03:08:26
+# SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/TikTok.list https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/TikTok.list https://raw.githubusercontent.com/Semporia/Quantumult-X/master/Filter/TikTok.list
+# LICENSE: MIT; CC BY-SA 4.0; 未声明许可证
+domain_set:
+  - lf16-effectcdn.byteeffecttos-g.com
+  - lf16-pkgcdn.pitaya-clientai.com
+  - p16-tiktokcdn-com.akamaized.net
+  - roovza-launches.appsflyersdk.com
+  - roovza.inapps.appsflyersdk.com
+  - roovza.launches.appsflyersdk.com
+  - roovza.skadsdk.appsflyersdk.com
+  - trae-api-sg.mchost.guru
+domain_suffix_set:
+  - bytedapm.com
+  - bytegecko-i18n.com
+  - byteintlapi.com
+  - byteoversea.com
+  - capcut.com
+  - capcutapi.com
+  - capcutapi.us
+  - capcutcdn-us.com
+  - capcutstatic.com
+  - ibytedtos.com
+  - ibyteimg.com
+  - ipstatp.com
+  - isnssdk.com
+  - marscode.com
+  - muscdn.com
+  - musical.ly
+  - sgpstatp.com
+  - snssdk.com
+  - tik-tokapi.com
+  - tiktok-minis.com
+  - tiktok-row.net
+  - tiktok.com
+  - tiktokcdn-eu.com
+  - tiktokcdn-us.com
+  - tiktokcdn-us.com.edgesuite.net
+  - tiktokcdn.com
+  - tiktokcdn.com.akamaized.net
+  - tiktokcdn.com.edgesuite.net
+  - tiktokd.net
+  - tiktokd.org
+  - tiktokeu-cdn.com
+  - tiktokglobalshopv.com
+  - tiktokminis.us
+  - tiktokmusic.app
+  - tiktokrow-cdn.com
+  - tiktokshop.com
+  - tiktokstaticb.com
+  - tiktokv.com
+  - tiktokv.com.edgekey.net
+  - tiktokv.com.edgesuite.net
+  - tiktokv.eu
+  - tiktokv.us
+  - tiktokvapp.com
+  - tiktokw.eu
+  - tiktokw.us
+  - trae.ai
+  - ttcdn-us.com
+  - ttlivecdn.com
+  - ttoverseaus.net
+  - ttwebview.com
+  - ttwstatic.com
+domain_keyword_set:
+  - "-tiktokcdn-com"
+  - musical.ly
+  - tiktok
+  - tiktokcdn
+user_agent_set:
+  - "TikTok*"

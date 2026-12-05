@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""自动同步上游规则并校验转换为 Egern 原生 YAML 格式。"""
+
+from __future__ import annotations
+
+import pathlib
+import sys
+import urllib.request
+from datetime import datetime, timezone
+import yaml
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+RULES_DIR = ROOT / "rules"
+RULES_DIR.mkdir(parents=True, exist_ok=True)
+
+VALIUMLOVE_BASE = "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern"
+
+# 原生 Egern YAML 规则清单：(本地文件名, 上游 URL, 最少条目数阈值)
+YAML_SOURCES = [
+    ("OpenAI.yaml", f"{VALIUMLOVE_BASE}/OpenAI.yaml", 20),
+    ("Gemini.yaml", f"{VALIUMLOVE_BASE}/Gemini.yaml", 20),
+    ("Anthropic.yaml", f"{VALIUMLOVE_BASE}/Anthropic.yaml", 15),
+    ("Grok.yaml", f"{VALIUMLOVE_BASE}/Grok.yaml", 3),
+    ("YouTube.yaml", f"{VALIUMLOVE_BASE}/YouTube.yaml", 50),
+    ("Google.yaml", f"{VALIUMLOVE_BASE}/Google.yaml", 100),
+    ("Telegram.yaml", f"{VALIUMLOVE_BASE}/Telegram.yaml", 20),
+    ("Twitter.yaml", f"{VALIUMLOVE_BASE}/Twitter.yaml", 15),
+    ("TikTok.yaml", f"{VALIUMLOVE_BASE}/TikTok.yaml", 15),
+    ("Instagram.yaml", f"{VALIUMLOVE_BASE}/Instagram.yaml", 3),
+    ("Facebook.yaml", f"{VALIUMLOVE_BASE}/Facebook.yaml", 50),
+    ("GitHub.yaml", f"{VALIUMLOVE_BASE}/GitHub.yaml", 10),
+    ("Microsoft.yaml", f"{VALIUMLOVE_BASE}/Microsoft.yaml", 100),
+    ("Amazon.yaml", f"{VALIUMLOVE_BASE}/Amazon.yaml", 50),
+    ("Line.yaml", f"{VALIUMLOVE_BASE}/Line.yaml", 10),
+    ("Spotify.yaml", f"{VALIUMLOVE_BASE}/Spotify.yaml", 10),
+    ("OKX.yaml", f"{VALIUMLOVE_BASE}/OKX.yaml", 5),
+    ("PayPal.yaml", f"{VALIUMLOVE_BASE}/PayPal.yaml", 50),
+    ("DouYin.yaml", f"{VALIUMLOVE_BASE}/DouYin.yaml", 20),
+    ("WeChat.yaml", f"{VALIUMLOVE_BASE}/WeChat.yaml", 10),
+    ("AppStore.yaml", f"{VALIUMLOVE_BASE}/AppStore.yaml", 2),
+    ("Apple.yaml", f"{VALIUMLOVE_BASE}/Apple.yaml", 200),
+]
+
+# 需要从 Surge/Loon .list/.conf 自动转换为 Egern 原生 YAML 的源
+CONVERT_SOURCES = [
+    ("AI_Common.yaml", "https://ruleset.skk.moe/List/non_ip/ai.conf", 20, "SukkaW AIGC Ruleset (Clean)"),
+    ("AntiReqStorm.yaml", "https://raw.githubusercontent.com/luoxmc/loon/main/surge/Rules/anti_req_storm.txt", 10, "luoxmc Anti Request Storm"),
+]
+
+VALID_EGERN_KEYS = {
+    "no_resolve",
+    "domain_set",
+    "domain_suffix_set",
+    "domain_keyword_set",
+    "domain_wildcard_set",
+    "ip_cidr_set",
+    "ip_cidr6_set",
+    "asn_set",
+    "domain_regex_set",
+    "url_regex_set",
+    "user_agent_set",
+    "dest_port_set",
+    "geoip_set",
+}
+
+
+def fetch_text(url: str) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": "egern-all-sync/1.0"})
+    with urllib.request.urlopen(req, timeout=25) as resp:
+        if resp.status != 200:
+            raise RuntimeError(f"HTTP {resp.status}")
+        return resp.read().decode("utf-8")
+
+
+def count_egern_entries(data: dict) -> int:
+    total = 0
+    for k, v in data.items():
+        if isinstance(v, list):
+            total += len(v)
+    return total
+
+
+def strip_comments(text: str) -> str:
+    return "\n".join(
+        line.rstrip()
+        for line in text.splitlines()
+        if line.strip() and not line.lstrip().startswith("#")
+    )
+
+
+def write_if_changed(path: pathlib.Path, content: str) -> bool:
+    if path.exists():
+        old_body = strip_comments(path.read_text(encoding="utf-8"))
+        new_body = strip_comments(content)
+        if old_body == new_body:
+            return False
+    path.write_text(content, encoding="utf-8")
+    return True
+
+
+def convert_list_to_egern_yaml(raw: str, name: str, source_url: str, desc: str) -> tuple[str, int]:
+    buckets: dict[str, list[str]] = {
+        "domain_set": [],
+        "domain_suffix_set": [],
+        "domain_keyword_set": [],
+        "domain_wildcard_set": [],
+        "ip_cidr_set": [],
+        "ip_cidr6_set": [],
+        "asn_set": [],
+    }
+    seen: dict[str, set[str]] = {k: set() for k in buckets}
+
+    def add(key: str, val: str) -> None:
+        val = val.strip()
+        if val and val not in seen[key]:
+            seen[key].add(val)
+            buckets[key].append(val)
+
+    for raw_line in raw.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith(("#", ";", "//")):
+            continue
+        parts = [p.strip() for p in line.split(",")]
+        if len(parts) < 2:
+            continue
+        rtype = parts[0].upper()
+        val = parts[1]
+        if rtype == "DOMAIN":
+            add("domain_set", val)
+        elif rtype == "DOMAIN-SUFFIX":
+            add("domain_suffix_set", val)
+        elif rtype == "DOMAIN-KEYWORD":
+            add("domain_keyword_set", val)
+        elif rtype == "DOMAIN-WILDCARD":
+            add("domain_wildcard_set", val)
+        elif rtype == "IP-CIDR":
+            add("ip_cidr_set", val)
+        elif rtype == "IP-CIDR6":
+            add("ip_cidr6_set", val)
+        elif rtype == "IP-ASN":
+            add("asn_set", val)
+
+    doc: dict[str, object] = {}
+    if buckets["ip_cidr_set"] or buckets["ip_cidr6_set"] or buckets["asn_set"]:
+        doc["no_resolve"] = True
+    total = 0
+    for k, items in buckets.items():
+        if items:
+            doc[k] = items
+            total += len(items)
+
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+    header = (
+        f"# NAME: {name}\n"
+        f"# DESC: {desc}\n"
+        f"# SOURCE: {source_url}\n"
+        f"# SYNCED: {now}\n"
+    )
+    body = yaml.safe_dump(doc, allow_unicode=True, sort_keys=False)
+    return header + body, total
+
+
+def main() -> int:
+    updated = 0
+    failed = 0
+
+    for filename, url, min_count in YAML_SOURCES:
+        dest = RULES_DIR / filename
+        try:
+            raw = fetch_text(url)
+            parsed = yaml.safe_load(raw)
+            if not isinstance(parsed, dict):
+                raise ValueError("YAML root is not a mapping")
+            unknown = set(parsed.keys()) - VALID_EGERN_KEYS
+            if unknown:
+                raise ValueError(f"Unsupported keys: {unknown}")
+            count = count_egern_entries(parsed)
+            if count < min_count:
+                raise ValueError(f"Entry count {count} < threshold {min_count}")
+            if write_if_changed(dest, raw if raw.endswith("\n") else raw + "\n"):
+                updated += 1
+                print(f"[UPDATED] {filename} ({count} rules)")
+            else:
+                print(f"[SAME]    {filename} ({count} rules)")
+        except Exception as e:
+            failed += 1
+            print(f"[WARN]    {filename} skipped: {e}", file=sys.stderr)
+
+    for filename, url, min_count, desc in CONVERT_SOURCES:
+        dest = RULES_DIR / filename
+        try:
+            raw = fetch_text(url)
+            content, count = convert_list_to_egern_yaml(raw, filename[:-5], url, desc)
+            if count < min_count:
+                raise ValueError(f"Entry count {count} < threshold {min_count}")
+            if write_if_changed(dest, content):
+                updated += 1
+                print(f"[UPDATED] {filename} ({count} rules, converted)")
+            else:
+                print(f"[SAME]    {filename} ({count} rules, converted)")
+        except Exception as e:
+            failed += 1
+            print(f"[WARN]    {filename} skipped: {e}", file=sys.stderr)
+
+    print(f"Summary: updated={updated}, failed={failed}")
+    # 只要不是全部失败，就允许保留已有成功同步的文件
+    if failed == len(YAML_SOURCES) + len(CONVERT_SOURCES):
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

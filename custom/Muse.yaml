@@ -1,0 +1,19 @@
+# Muse / Meta AI Egern 原生规则集（已剔除 facebook.com / fbcdn.net）
+domain_set:
+  - production.museai.com
+  - meta-ohttp-config-prod.fastly-edge.com
+  - meta-ohttp-relay-prod.fastly-edge.com
+  - meta-agents-apps.workers.dev
+domain_suffix_set:
+  - meta.ai
+  - meta.com
+  - atmeta.com
+  - llamameta.net
+  - llama.com
+  - muse.ai
+  - museai.com
+  - metaaivm.com
+  - metaaiusercontent.com
+  - ecto1usercontent.com
+domain_keyword_set:
+  - metaai

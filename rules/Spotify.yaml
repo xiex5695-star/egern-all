@@ -1,0 +1,47 @@
+# NAME: Spotify
+# AUTHOR: MultiClientProxyCore
+# REPO: https://github.com/Valiumlove/MultiClientProxyCore
+# SITE: https://lanxu-space.pages.dev
+# UPDATED: 2026-12-04 03:08:26
+# SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Spotify.yaml https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Spotify.list https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/Optional/Spotify.list https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/Spotify.list
+# LICENSE: MIT; CC BY-SA 4.0; 未声明许可证
+no_resolve: true
+domain_set:
+  - audio4-ak-spotify-com.akamaized.net
+  - cdn-spotify-experiments.conductrics.com
+  - heads-ak-spotify-com.akamaized.net
+  - spotify.map.fastly.net
+  - spotify.map.fastlylb.net
+domain_suffix_set:
+  - audio-ak-spotify-com.akamaized.net
+  - byspotify.com
+  - heads4-ak-spotify-com.akamaized.net
+  - lifeatspotify.com
+  - pscdn.co
+  - scdn.co
+  - spoti.fi
+  - spotify-com.akamaized.net
+  - spotify-everywhere.com
+  - spotify.app.link
+  - spotify.com
+  - spotify.com.edgesuite.net
+  - spotify.design
+  - spotify.link
+  - spotifycdn.com
+  - spotifycdn.net
+  - spotifycharts.com
+  - spotifycodes.com
+  - spotifyforbrands.com
+  - spotifyforvendors.com
+  - spotifyjobs.com
+  - spotilocal.com
+  - tospotify.com
+domain_keyword_set:
+  - "-spotify-"
+  - "-spotify-com"
+  - spotify
+  - spotify.com
+ip_cidr_set:
+  - 35.186.224.47/32
+user_agent_set:
+  - "Spotify*"

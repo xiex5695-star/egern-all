@@ -1,0 +1,64 @@
+# NAME: OpenAI
+# AUTHOR: MultiClientProxyCore
+# REPO: https://github.com/Valiumlove/MultiClientProxyCore
+# SITE: https://lanxu-space.pages.dev
+# UPDATED: 2026-12-05 07:58:27
+# SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/openai.list https://raw.githubusercontent.com/jinxinkai/clash-ai-rules/refs/heads/master/OpenAI.yaml
+# LICENSE: MIT; 未声明许可证
+no_resolve: true
+domain_set:
+  - browser-intake-datadoghq.com
+  - openai-api.arkoselabs.com
+  - openai.qualtrics.com
+  - openaiassets.blob.core.windows.net
+  - openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
+  - openaicomproductionae4b.blob.core.windows.net
+  - production-openaicom-storage.azureedge.net
+  - static.cloudflareinsights.com
+domain_suffix_set:
+  - ai.com
+  - algolia.net
+  - api.statsig.com
+  - auth0.com
+  - chat.com
+  - chatgpt.com
+  - chatgpt.livekit.cloud
+  - chatgpt.site
+  - client-api.arkoselabs.com
+  - crixet.com
+  - featuregates.org
+  - host.livekit.cloud
+  - identrust.com
+  - intercom.io
+  - intercomcdn.com
+  - launchdarkly.com
+  - oaistatic.com
+  - oaistatsig.com
+  - oaiusercontent.com
+  - observeit.net
+  - openai.com
+  - openai.com.cdn.cloudflare.net
+  - openai.org
+  - openaiapi-site.azureedge.net
+  - openaicom.imgix.net
+  - openaimerge.com
+  - searchgpt.com
+  - segment.io
+  - sentry.io
+  - sora.com
+  - statsigapi.net
+  - stripe.com
+  - turn.livekit.cloud
+domain_keyword_set:
+  - chatgpt
+  - chatgpt-async-webps-prod
+  - codex
+  - openai
+ip_cidr_set:
+  - 199.47.142.0/23
+  - 24.199.123.28/32
+  - 64.23.132.171/32
+ip_cidr6_set:
+  - "2604:f20::/32"
+asn_set:
+  - "401518"

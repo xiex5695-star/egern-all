@@ -1,9 +1,8 @@
-# WhatsApp 域名
+# WhatsApp 规则集
+# 已剔除与 Facebook/Instagram 冲突的 fbcdn.net
 DOMAIN-SUFFIX,whatsapp.com
 DOMAIN-SUFFIX,whatsapp.net
 DOMAIN-SUFFIX,wa.me
-# Meta CDN（WhatsApp 媒体/头像走这里）
-DOMAIN-SUFFIX,fbcdn.net
 DOMAIN-SUFFIX,fbsbx.com
 # WhatsApp/Meta IP 段（语音/视频通话直连 IP 用）
 IP-CIDR,31.13.24.0/21,no-resolve

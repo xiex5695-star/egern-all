@@ -1,0 +1,42 @@
+# NAME: AntiReqStorm
+# DESC: luoxmc Anti Request Storm
+# SOURCE: https://raw.githubusercontent.com/luoxmc/loon/main/surge/Rules/anti_req_storm.txt
+# SYNCED: 2026-12-05 13:55:11 UTC
+no_resolve: true
+domain_set:
+- dataflow.biliapi.com
+- stun.chat.bilibili.com
+- notes-analytics-events.apple.com
+- collector.github.com
+- analytics-api.smzdm.com
+- t2.xiaohongshu.com
+- apm-native.xiaohongshu.com
+- sessions.bugsnag.com
+- spider-tracker.xiaohongshu.com
+- mon.zijieapi.com
+- log.snssdk.com
+- log.mmstat.com
+- loggw.alipay.com
+- loggw.alipay.com.cn
+- gm.mmstat.com
+- wgo.mmstat.com
+- ztjy.cn-hangzhou.log.aliyuncs.com
+- tracking.miui.com
+- snowflake.qq.com
+- s-gm.mmstat.com
+- mum.alibabachengdun.com
+- metrics.icloud.com
+- mcs.zijieapi.com
+- mcs.volceapplog.com
+- apm-fe.xiaohongshu.com
+- apm-rum.inf.miui.com
+- supportmetrics.apple.com
+- sdk.open.talk.gepush.com
+ip_cidr_set:
+- 114.110.96.0/24
+- 114.110.97.0/24
+- 101.35.204.0/24
+- 101.35.212.0/24
+- 101.36.166.0/24
+- 121.5.84.0/24
+- 81.69.130.0/24

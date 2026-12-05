@@ -1,9 +1,8 @@
 # Muse / Meta AI 规则集
-# 更新时间: 2026-10-02
-# 来源: ddgksf Ai.yaml (Meta + Muse AI) + logicrw RuleGo Meta.list 边缘项合并
-# 适用于: Loon / Egern / Surge / Clash (Rule Set)
+# 已剔除误伤 Facebook / Instagram 的 facebook.com 与 fbcdn.net
+# 适用于: Egern / Loon / Surge
 
-# ===== Meta =====
+# ===== Meta AI =====
 DOMAIN-SUFFIX,meta.ai
 DOMAIN-SUFFIX,meta.com
 DOMAIN-SUFFIX,atmeta.com
@@ -17,10 +16,7 @@ DOMAIN-SUFFIX,metaaivm.com
 DOMAIN-SUFFIX,metaaiusercontent.com
 DOMAIN-SUFFIX,ecto1usercontent.com
 DOMAIN,production.museai.com
-DOMAIN,connect.facebook.net
 DOMAIN,meta-ohttp-config-prod.fastly-edge.com
 DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
 DOMAIN,meta-agents-apps.workers.dev
-DOMAIN-SUFFIX,facebook.com
-DOMAIN-SUFFIX,fbcdn.net
 DOMAIN-KEYWORD,metaai
