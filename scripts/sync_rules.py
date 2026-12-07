@@ -39,7 +39,30 @@ YAML_SOURCES = [
     ("WeChat.yaml", f"{VALIUMLOVE_BASE}/WeChat.yaml", 10),
     ("AppStore.yaml", f"{VALIUMLOVE_BASE}/AppStore.yaml", 2),
     ("Apple.yaml", f"{VALIUMLOVE_BASE}/Apple.yaml", 200),
+    ("China.yaml", f"{VALIUMLOVE_BASE}/China.yaml", 3000),
 ]
+
+# 补齐 China.yaml 可能缺失的主流国内/小红书海外号(RedNote)常用后缀
+CHINA_EXTRA_SUFFIXES = [
+    "fengkongbao.com",
+    "fengkongcloud.com",
+    "rednote.com",
+    "rednote.life",
+    "rednotecdn.com",
+    "xhscdn.com",
+    "xhscdn.net",
+    "xhslink.com",
+    "xiaohongshu-mycdn.com",
+    "xiaohongshu.com",
+    "xiaohongshu.net",
+]
+
+DNS_DOMAIN_KEYS = (
+    "domain_set",
+    "domain_suffix_set",
+    "domain_keyword_set",
+    "domain_wildcard_set",
+)
 
 # 需要从 Surge/Loon .list/.conf 自动转换为 Egern 原生 YAML 的源
 CONVERT_SOURCES = [
@@ -177,7 +200,48 @@ def main() -> int:
             count = count_egern_entries(parsed)
             if count < min_count:
                 raise ValueError(f"Entry count {count} < threshold {min_count}")
-            if write_if_changed(dest, raw if raw.endswith("\n") else raw + "\n"):
+
+            out_text = raw if raw.endswith("\n") else raw + "\n"
+            if filename == "China.yaml":
+                suffixes = list(parsed.get("domain_suffix_set") or [])
+                seen_suf = set(suffixes)
+                added = []
+                for s in CHINA_EXTRA_SUFFIXES:
+                    if s not in seen_suf:
+                        suffixes.append(s)
+                        seen_suf.add(s)
+                        added.append(s)
+                if added:
+                    suffixes.sort()
+                    parsed["domain_suffix_set"] = suffixes
+                    count = count_egern_entries(parsed)
+                    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+                    out_text = (
+                        f"# NAME: China\n"
+                        f"# SOURCE: {url}\n"
+                        f"# EXTRA: Xiaohongshu / RedNote suffixes merged\n"
+                        f"# SYNCED: {now}\n"
+                        + yaml.safe_dump(parsed, allow_unicode=True, sort_keys=False)
+                    )
+
+                dns_doc = {k: parsed[k] for k in DNS_DOMAIN_KEYS if parsed.get(k)}
+                dns_count = count_egern_entries(dns_doc)
+                now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+                dns_text = (
+                    f"# NAME: China_Domain\n"
+                    f"# DESC: Domain-only subset of China.yaml for Egern DNS forward\n"
+                    f"# SOURCE: {url}\n"
+                    f"# SYNCED: {now}\n"
+                    + yaml.safe_dump(dns_doc, allow_unicode=True, sort_keys=False)
+                )
+                dns_dest = RULES_DIR / "China_Domain.yaml"
+                if write_if_changed(dns_dest, dns_text):
+                    updated += 1
+                    print(f"[UPDATED] China_Domain.yaml ({dns_count} rules, dns-only)")
+                else:
+                    print(f"[SAME]    China_Domain.yaml ({dns_count} rules, dns-only)")
+
+            if write_if_changed(dest, out_text):
                 updated += 1
                 print(f"[UPDATED] {filename} ({count} rules)")
             else:
