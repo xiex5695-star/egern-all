@@ -1,0 +1,237 @@
+name: "哔哩哔哩增强 (Egern 原生版)"
+description: "基于 kokoryh/Sparkle 源码编译的 Egern 原生模块：去开屏/信息流/评论区广告、空降助手（默认走 PROXY）、屏蔽 P2P、界面净化与可选 CDN 优化"
+author: "kokoryh (Egern native)"
+homepage: "https://github.com/kokoryh/Sparkle"
+icon: "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bilibili.png"
+
+env_schema:
+  BSB:
+    name: "空降助手"
+    description: "开启后在视频进度条标记恰饭章节（B站 9.17.0+ 需手动点击章节跳转）"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  BSB_POLICY:
+    name: "空降助手策略"
+    description: "请求空降助手接口使用的策略名（默认 PROXY，也可改为 DIRECT 或指定策略组）"
+    default_value: "PROXY"
+  BSB_HOST:
+    name: "空降助手域名"
+    description: "SponsorBlock 服务端域名"
+    default_value: "bsb.prts.cc"
+  DISPLAY_UP_LIST:
+    name: "动态最常访问"
+    description: "auto: 仅存在直播时显示 / show: 始终显示 / hide: 始终隐藏"
+    default_value: "auto"
+    options:
+      - "auto"
+      - "show"
+      - "hide"
+  PURIFY_COMMENT:
+    name: "过滤置顶评论广告"
+    description: "过滤评论区带货、推广类置顶评论"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  OPTIMIZE_REQUEST:
+    name: "优化评论区加载"
+    description: "启用视频详情与评论区双域回退优化"
+    default_value: "true"
+    options:
+      - "true"
+      - "false"
+  SHOW_CREATOR_HUB:
+    name: "显示创作中心"
+    description: "是否在「我的」页面显示创作中心入口"
+    default_value: "false"
+    options:
+      - "false"
+      - "true"
+  OPTIMIZE_CDN:
+    name: "优化视频 CDN"
+    description: "开启后将视频流替换为下方自定义 CDN（国内直连一般保持关闭即可）"
+    default_value: "false"
+    options:
+      - "false"
+      - "true"
+  CDN_HOST:
+    name: "自定义 CDN"
+    description: "cos: 腾讯云 / ali: 阿里云 / ov: 海外节点"
+    default_value: "upos-sz-mirrorcos.bilivideo.com"
+    options:
+      - "upos-sz-mirrorcos.bilivideo.com"
+      - "upos-sz-mirrorali.bilivideo.com"
+      - "upos-sz-mirrorcosov.bilivideo.com"
+      - "upos-sz-mirroraliov.bilivideo.com"
+  LOG_LEVEL:
+    name: "日志等级"
+    description: "排查问题时可临时改为 DEBUG"
+    default_value: "ERROR"
+    options:
+      - "ERROR"
+      - "WARN"
+      - "INFO"
+      - "DEBUG"
+      - "OFF"
+
+rules:
+  - domain:
+      match: "bsb.prts.cc"
+      policy: PROXY
+  - domain:
+      match: "dns.google"
+      policy: REJECT
+  - domain:
+      match: "api.biliapi.com"
+      policy: REJECT
+  - domain:
+      match: "app.biliapi.com"
+      policy: REJECT
+  - domain:
+      match: "api.biliapi.net"
+      policy: REJECT
+  - domain:
+      match: "app.biliapi.net"
+      policy: REJECT
+  - and:
+      name: "屏蔽 B站 P2P/STUN/Tracker"
+      match:
+        - domain_suffix:
+            match: "chat.bilibili.com"
+        - or:
+            match:
+              - domain_keyword:
+                  match: "stun"
+              - domain_keyword:
+                  match: "tracker"
+              - domain_keyword:
+                  match: "p2p"
+      policy: REJECT
+  - dest_port:
+      name: "屏蔽 B站 P2P 端口"
+      match: "4480,4483,9102"
+      policy: REJECT
+
+map_locals:
+  - match: '^https://app\.bilibili\.com/x/v2/splash/list\?'
+    status_code: 200
+    headers:
+      Content-Type: "application/json"
+    body: '{"code":0,"message":"OK","ttl":1,"data":{"max_time":0,"min_interval":31536000,"pull_interval":31536000,"keep_ids":[],"show":[],"list":[{}],"splash_request_id":""}}'
+  - match: '^https://ap[ip]\.bilibili\.com/x/(?:resource/(?:top/activity|patch/tab(?:/v2)?)|v2/search/square|vip/ads/materials)\?'
+    status_code: 200
+    headers:
+      Content-Type: "application/json"
+    body: '{"code":-404,"message":"-404","ttl":1,"data":null}'
+  - match: '^https://api\.bilibili\.com/pgc/activity/deliver/material/receive\?'
+    status_code: 200
+    headers:
+      Content-Type: "application/json"
+    body: '{"code":0,"data":{"closeType":"close_win","container":[],"showTime":""},"message":"success"}'
+  - match: '^https://api\.live\.bilibili\.com/xlive/e-commerce-interface/v1/ecommerce-user/get_shopping_info\?'
+    status_code: 200
+    headers:
+      Content-Type: "application/json"
+    body: '{}'
+  - match: '^https://line3-h5-mobile-api\.biligame\.com/game/live/large_card_material\?'
+    status_code: 200
+    headers:
+      Content-Type: "application/json"
+    body: '{"code":0,"message":"success"}'
+
+body_rewrites:
+  - response_jq:
+      match: '^http://[^?]+/resolve\?host=(?:ap[ip]\.bilibili\.com|grpc\.biliapi\.net|api\.live\.bilibili\.com)'
+      filter: '.dns[]? |= (.ips = [] | .ttl = 86400)'
+  - response_jq:
+      match: '^https://api\.live\.bilibili\.com/xlive/open-interface/v2/tracker/conf\?'
+      filter: '.data.domains = ["wss://tracker.chat.bilibili.com"]'
+  - response_jq:
+      match: '^https://api\.bilibili\.com/x/pd-proxy/tracker\?'
+      filter: '.data[][]? = "stun.chat.bilibili.com:3478"'
+  - response_jq:
+      match: '^https://api\.bilibili\.com/pgc/view/v2/app/season\?'
+      filter: 'del(.data.payment)'
+  - response_jq:
+      match: '^https://api\.bilibili\.com/(?:pgc/page/channel|ogv/page/v2/(?:bangumi|cinema))\?'
+      filter: '.data.modules |= map(select(.type | IN("TIP", "TIP_V2") | not) | if .type == "BANNER" then .module_data.items |= map(select(.url | startswith("https://www.bilibili.com/blackboard/era/") | not)) else . end)'
+  - response_jq:
+      match: '^https://app\.bilibili\.com/x/resource/show/skin\?'
+      filter: 'del(.data.common_equip)'
+
+scriptings:
+  - http_request:
+      name: "bilibili.protobuf.request"
+      match: '^https://(?:grpc\.biliapi\.net|app\.bilibili\.com)/bilibili\.(?:app\.(?:interface\.v1\.(?:Teenagers/ModeStatus|Search/DefaultWords)|view\.v1\.View/(?:ViewProgress|TFInfo)|viewunite\.v1\.View/(?:View|ViewProgress|PlayPause|ViewEndPage))|community\.service\.dm\.v1\.DM/DmSegMobile|main\.community\.reply\.v1\.Reply/MainList)$'
+      script_url: "https://raw.githubusercontent.com/xiex5695-star/egern-all/main/scripts/bilibili/bilibili.protobuf.request.js"
+      body_required: true
+      binary_body: true
+      timeout: 10
+      max_size: 5242880
+      env:
+        BSB: "true"
+        BSB_HOST: "bsb.prts.cc"
+        BSB_POLICY: "PROXY"
+        OPTIMIZE_REQUEST: "true"
+        PURIFY_COMMENT: "true"
+        OPTIMIZE_CDN: "false"
+        CDN_HOST: "upos-sz-mirrorcos.bilivideo.com"
+        LOG_LEVEL: "ERROR"
+
+  - http_response:
+      name: "bilibili.protobuf.response"
+      match: '^https://(?:grpc\.biliapi\.net|app\.bilibili\.com)/bilibili\.(?:app\.(?:show\.v1\.Popular/Index|dynamic\.v2\.Dynamic/Dyn(?:All|AllPersonal|Video|VideoPersonal)|view(?:unite)?\.v1\.View/(?:View|ViewProgress|RelatesFeed|AIRelateAsync)|playurl\.v1\.PlayURL/PlayView|playerunite\.v1\.Player/PlayViewUnite|interface\.v1\.History/CursorV2)|polymer\.app\.search\.v1\.Search/SearchAll|community\.service\.dm\.v1\.DM/DmView|main\.community\.reply\.v1\.Reply/MainList|pgc\.gateway\.player\.v2\.PlayURL/PlayView)$'
+      script_url: "https://raw.githubusercontent.com/xiex5695-star/egern-all/main/scripts/bilibili/bilibili.protobuf.response.js"
+      body_required: true
+      binary_body: true
+      timeout: 10
+      max_size: 5242880
+      env:
+        DISPLAY_UP_LIST: "auto"
+        PURIFY_COMMENT: "true"
+        BSB: "true"
+        OPTIMIZE_CDN: "false"
+        CDN_HOST: "upos-sz-mirrorcos.bilivideo.com"
+        LOG_LEVEL: "ERROR"
+
+  - http_response:
+      name: "bilibili.json"
+      match: '^https://app\.bilibili\.com/x/(?:resource/show/tab/v2|v2/(?:splash/(?:show|event/list2)|feed/index(?:/story)?|account/(?:mine(?:/ipad)?|myinfo)))\?'
+      script_url: "https://raw.githubusercontent.com/xiex5695-star/egern-all/main/scripts/bilibili/bilibili.json.js"
+      body_required: true
+      timeout: 10
+      max_size: 5242880
+      env:
+        SHOW_CREATOR_HUB: "false"
+        OPTIMIZE_CDN: "false"
+        CDN_HOST: "upos-sz-mirrorcos.bilivideo.com"
+        LOG_LEVEL: "ERROR"
+
+  - http_response:
+      name: "bilibili.live"
+      match: '^https://api\.live\.bilibili\.com/xlive/(?:app-interface/v2/index/feed|app-room/v1/index/getInfoBy(?:Room|User))\?'
+      script_url: "https://raw.githubusercontent.com/xiex5695-star/egern-all/main/scripts/bilibili/bilibili.json.js"
+      body_required: true
+      timeout: 10
+      max_size: 5242880
+      env:
+        LOG_LEVEL: "ERROR"
+
+  - http_response:
+      name: "bilibili.webpage"
+      match: '^https://www\.bilibili\.com/blackboard/era/[^?]+\.html\?'
+      script_url: "https://raw.githubusercontent.com/xiex5695-star/egern-all/main/scripts/bilibili/bilibili.webpage.js"
+      body_required: true
+      timeout: 10
+      max_size: 5242880
+
+mitm:
+  hostnames:
+    - "grpc.biliapi.net"
+    - "app.bilibili.com"
+    - "api.bilibili.com"
+    - "api.live.bilibili.com"
+    - "www.bilibili.com"
+    - "line3-h5-mobile-api.biligame.com"
