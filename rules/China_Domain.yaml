@@ -1,7 +1,7 @@
 # NAME: China_Domain
 # DESC: Domain-only subset of China.yaml for Egern DNS forward
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/China.yaml
-# SYNCED: 2026-12-09 12:31:52 UTC
+# SYNCED: 2026-12-10 15:12:41 UTC
 domain_set:
 - 7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 - api.blipsandchitz.me
@@ -4557,6 +4557,7 @@ domain_suffix_set:
 - qingstor.com
 - qingting.fm
 - qingtingai.net
+- qingtingfm.com
 - qingtingtrip.com
 - qingzhouip.com
 - qiniu.com
