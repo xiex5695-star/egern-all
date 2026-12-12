@@ -2,13 +2,20 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-11-28 17:11:07
+# UPDATED: 2026-12-12 14:54:59
+# SOURCES: https://github.com/v2fly/domain-list-community
+# LICENSE: MIT
 domain_set:
   - ai.google.dev
+  - aicode.clients.google.com
+  - aicode.clients6.google.com
+  - alkalicore-pa.clients.google.com
   - alkalicore-pa.clients6.google.com
+  - alkalimakersuite-pa.clients.google.com
   - alkalimakersuite-pa.clients6.google.com
   - antigravity-pa.googleapis.com
   - antigravity.googleapis.com
+  - antigravity.static.usercontent.goog
   - appsgenaiserver-pa.clients.google.com
   - appsgenaiserver-pa.clients6.google.com
   - appsgenaiserver-pa.googleapis.com
@@ -19,6 +26,7 @@ domain_set:
   - geminiweb-pa.clients6.google.com
   - notebooklm-pa.googleapis.com
   - notebooklm.googleapis.com
+  - webchannel-alkalimakersuite-pa.clients.google.com
   - webchannel-alkalimakersuite-pa.clients6.google.com
 domain_suffix_set:
   - ai.studio
@@ -28,6 +36,7 @@ domain_suffix_set:
   - aistudio.google.com
   - antigravity-unleash.goog
   - antigravity.google
+  - antigravity.google.com
   - bard.google.com
   - deepmind.com
   - deepmind.google
