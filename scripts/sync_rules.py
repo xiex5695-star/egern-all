@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import pathlib
+import re
 import sys
 import urllib.request
 from datetime import datetime, timezone
@@ -87,6 +88,74 @@ VALID_EGERN_KEYS = {
 }
 
 
+
+# 禁止在非 China 规则集的 domain_suffix_set 中出现两字母国家顶级裸后缀 (ccTLD，如 hk/tw/sg/co/ph/pe)
+BARE_CCTLD_RE = re.compile(r"^[a-z]{2}$")
+ALLOW_CCTLD_FILES = {"China.yaml", "China_Domain.yaml"}
+
+# 针对特定规则集的精确剔除项（防止跨服务抢占）
+PER_FILE_REMOVE: dict[str, dict[str, set[str]]] = {
+    "AI_Common.yaml": {
+        "domain_set": {"api.github.com"},
+        "domain_suffix_set": {"api.github.com"},
+    },
+}
+
+
+def sanitize_egern_doc(filename: str, parsed: dict) -> tuple[dict, int]:
+    """清理误收录的 2 字母裸国家顶级后缀与跨服务冲突域名，返回 (清洗后文档, 移除条数)。"""
+    removed = 0
+    if filename not in ALLOW_CCTLD_FILES and isinstance(parsed.get("domain_suffix_set"), list):
+        orig = parsed["domain_suffix_set"]
+        cleaned = []
+        for item in orig:
+            s = str(item).strip().lower()
+            if BARE_CCTLD_RE.match(s):
+                removed += 1
+                continue
+            cleaned.append(item)
+        parsed["domain_suffix_set"] = cleaned
+
+    remove_map = PER_FILE_REMOVE.get(filename)
+    if remove_map:
+        for key, bad_vals in remove_map.items():
+            if isinstance(parsed.get(key), list):
+                orig = parsed[key]
+                cleaned = []
+                for item in orig:
+                    if str(item).strip().lower() in bad_vals:
+                        removed += 1
+                        continue
+                    cleaned.append(item)
+                if cleaned:
+                    parsed[key] = cleaned
+                else:
+                    parsed.pop(key, None)
+    return parsed, removed
+
+
+def validate_egern_doc(filename: str, parsed: dict) -> None:
+    """防污染校验：确保非 China 规则集不含 2 字母裸后缀，且冲突项已清除。"""
+    if filename not in ALLOW_CCTLD_FILES:
+        bad = [
+            str(x)
+            for x in (parsed.get("domain_suffix_set") or [])
+            if BARE_CCTLD_RE.match(str(x).strip().lower())
+        ]
+        if bad:
+            raise ValueError(f"{filename} failed anti-pollution check: bare ccTLDs {bad[:10]}")
+    remove_map = PER_FILE_REMOVE.get(filename)
+    if remove_map:
+        for key, bad_vals in remove_map.items():
+            hits = [
+                str(x)
+                for x in (parsed.get(key) or [])
+                if str(x).strip().lower() in bad_vals
+            ]
+            if hits:
+                raise ValueError(f"{filename} failed conflict check in {key}: {hits}")
+
+
 def fetch_text(url: str) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": "egern-all-sync/1.0"})
     with urllib.request.urlopen(req, timeout=25) as resp:
@@ -166,11 +235,13 @@ def convert_list_to_egern_yaml(raw: str, name: str, source_url: str, desc: str) 
     doc: dict[str, object] = {}
     if buckets["ip_cidr_set"] or buckets["ip_cidr6_set"] or buckets["asn_set"]:
         doc["no_resolve"] = True
-    total = 0
     for k, items in buckets.items():
         if items:
             doc[k] = items
-            total += len(items)
+    filename = f"{name}.yaml"
+    doc, _ = sanitize_egern_doc(filename, doc)
+    validate_egern_doc(filename, doc)
+    total = count_egern_entries(doc)
 
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     header = (
@@ -197,11 +268,23 @@ def main() -> int:
             unknown = set(parsed.keys()) - VALID_EGERN_KEYS
             if unknown:
                 raise ValueError(f"Unsupported keys: {unknown}")
+            parsed, removed = sanitize_egern_doc(filename, parsed)
+            validate_egern_doc(filename, parsed)
             count = count_egern_entries(parsed)
             if count < min_count:
                 raise ValueError(f"Entry count {count} < threshold {min_count}")
 
-            out_text = raw if raw.endswith("\n") else raw + "\n"
+            if removed > 0:
+                now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+                out_text = (
+                    f"# NAME: {filename[:-5]}\n"
+                    f"# SOURCE: {url}\n"
+                    f"# SANITIZED: removed {removed} polluted/conflicting entries\n"
+                    f"# SYNCED: {now}\n"
+                    + yaml.safe_dump(parsed, allow_unicode=True, sort_keys=False)
+                )
+            else:
+                out_text = raw if raw.endswith("\n") else raw + "\n"
             if filename == "China.yaml":
                 suffixes = list(parsed.get("domain_suffix_set") or [])
                 seen_suf = set(suffixes)
