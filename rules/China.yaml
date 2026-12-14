@@ -1,7 +1,7 @@
 # NAME: China
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/China.yaml
 # EXTRA: Xiaohongshu / RedNote suffixes merged
-# SYNCED: 2026-12-13 14:18:28 UTC
+# SYNCED: 2026-12-14 15:27:44 UTC
 no_resolve: true
 domain_set:
 - 7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
@@ -7147,7 +7147,6 @@ ip_cidr_set:
 - 103.36.192.0/20
 - 103.36.208.0/22
 - 103.36.220.0/22
-- 103.36.28.0/22
 - 103.36.36.0/22
 - 103.36.63.0/24
 - 103.36.96.0/22
@@ -7514,7 +7513,6 @@ ip_cidr_set:
 - 112.192.0.0/14
 - 112.224.0.0/11
 - 112.64.0.0/14
-- 112.73.96.0/19
 - 112.74.0.0/16
 - 112.80.0.0/12
 - 112.96.0.0/13

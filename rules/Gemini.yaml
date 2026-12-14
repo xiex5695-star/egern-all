@@ -2,7 +2,7 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-12 14:54:59
+# UPDATED: 2026-12-14 14:23:14
 # SOURCES: https://github.com/v2fly/domain-list-community
 # LICENSE: MIT
 domain_set:
@@ -42,6 +42,7 @@ domain_suffix_set:
   - deepmind.google
   - flow.google
   - flow.google.com
+  - g.ai
   - geller-pa.googleapis.com
   - gemini.google
   - gemini.google.com
