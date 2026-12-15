@@ -2,7 +2,7 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-02 12:06:31
+# UPDATED: 2026-12-15 19:38:39
 # SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/YouTube.yaml https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTube.list https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/Optional/YouTube.list https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/YouTube.list
 # LICENSE: MIT; CC BY-SA 4.0; 未声明许可证
 no_resolve: true
@@ -19,6 +19,7 @@ domain_suffix_set:
   - withyoutube.com
   - youtu.be
   - youtube
+  - youtube-3rd-party.com
   - youtube-nocookie.com
   - youtube-ui.l.google.com
   - youtube.ae
