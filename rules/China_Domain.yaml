@@ -1,7 +1,7 @@
 # NAME: China_Domain
 # DESC: Domain-only subset of China.yaml for Egern DNS forward
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/China.yaml
-# SYNCED: 2026-12-15 20:08:21 UTC
+# SYNCED: 2026-12-17 07:00:00 UTC
 domain_set:
 - 7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 - api.blipsandchitz.me
@@ -701,6 +701,7 @@ domain_suffix_set:
 - applogcdn.com
 - applysquare.com
 - applysquare.net
+- appmiaoda.com
 - appracle.com
 - appshike.com
 - appsimg.com
@@ -4023,6 +4024,7 @@ domain_suffix_set:
 - mnc011.mcc460.pub.3gppnetwork.org
 - mnc015.mcc460.pub.3gppnetwork.org
 - mndqlib.net
+- moark.com
 - mob.com
 - mobike.com
 - mobmore.com
@@ -5051,6 +5053,7 @@ domain_suffix_set:
 - t1y5.com
 - t8tms.com
 - t9tms.com
+- tabbit.com
 - tacool.com
 - tadu.com
 - taichuan.com
