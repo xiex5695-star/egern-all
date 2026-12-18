@@ -1,9 +1,8 @@
 # NAME: AI_Common
 # DESC: SukkaW AIGC Ruleset (Clean)
 # SOURCE: https://ruleset.skk.moe/List/non_ip/ai.conf
-# SYNCED: 2026-12-14 05:10:37 UTC
+# SYNCED: 2026-12-18 06:23:27 UTC
 domain_set:
-- 7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 - claude.site
 - ai.google.dev
 - cloud.zed.dev
@@ -62,5 +61,5 @@ domain_suffix_set:
 - generativelanguage.googleapis.com
 - proactivebackend-pa.googleapis.com
 domain_keyword_set:
-- openai
 - alkalimakersuite-pa.clients6.google.com
+- openai

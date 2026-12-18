@@ -1,9 +1,8 @@
 # NAME: China_Domain
 # DESC: Domain-only subset of China.yaml for Egern DNS forward
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/China.yaml
-# SYNCED: 2026-12-17 07:00:00 UTC
+# SYNCED: 2026-12-18 06:23:27 UTC
 domain_set:
-- 7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 - api.blipsandchitz.me
 - client.amplifi.com
 - cn.download.nvidia.com
