@@ -1,7 +1,7 @@
 # NAME: China
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/China.yaml
 # EXTRA: Xiaohongshu / RedNote suffixes merged
-# SYNCED: 2026-12-18 06:23:26 UTC
+# SYNCED: 2026-12-19 06:00:33 UTC
 no_resolve: true
 domain_set:
 - api.blipsandchitz.me
@@ -2258,6 +2258,8 @@ domain_suffix_set:
 - fir.im
 - fixdown.com
 - fjsen.com
+- flashcat.cloud
+- flashduty.com
 - fliggy.com
 - flxdns.com
 - fly-airchina.com
@@ -6892,6 +6894,7 @@ ip_cidr_set:
 - 103.196.88.0/21
 - 103.197.228.0/22
 - 103.198.124.0/22
+- 103.198.60.0/23
 - 103.2.108.0/22
 - 103.2.208.0/22
 - 103.20.112.0/22
@@ -10049,7 +10052,8 @@ ip_cidr_set:
 - 43.240.60.0/22
 - 43.240.72.0/22
 - 43.241.16.0/22
-- 43.241.180.0/22
+- 43.241.168.0/21
+- 43.241.176.0/21
 - 43.241.208.0/20
 - 43.241.224.0/20
 - 43.241.240.0/22

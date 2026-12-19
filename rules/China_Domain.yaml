@@ -1,7 +1,7 @@
 # NAME: China_Domain
 # DESC: Domain-only subset of China.yaml for Egern DNS forward
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/China.yaml
-# SYNCED: 2026-12-18 06:23:27 UTC
+# SYNCED: 2026-12-19 06:00:33 UTC
 domain_set:
 - api.blipsandchitz.me
 - client.amplifi.com
@@ -2257,6 +2257,8 @@ domain_suffix_set:
 - fir.im
 - fixdown.com
 - fjsen.com
+- flashcat.cloud
+- flashduty.com
 - fliggy.com
 - flxdns.com
 - fly-airchina.com
