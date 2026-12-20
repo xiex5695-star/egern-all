@@ -1,7 +1,7 @@
 # NAME: China_Domain
 # DESC: Domain-only subset of China.yaml for Egern DNS forward
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/China.yaml
-# SYNCED: 2026-12-19 06:00:33 UTC
+# SYNCED: 2026-12-20 05:59:50 UTC
 domain_set:
 - api.blipsandchitz.me
 - client.amplifi.com
@@ -4992,6 +4992,7 @@ domain_suffix_set:
 - steamchina.com
 - steampp.net
 - steamserver.net
+- stepfun.com
 - stkfanli.com
 - sto-express.com
 - stockstar.com
@@ -5512,6 +5513,7 @@ domain_suffix_set:
 - unisdigital.com
 - unisemicon.com
 - unisoc.com
+- unisound.com
 - unispc.com
 - uniswdc.com
 - uoj.ac

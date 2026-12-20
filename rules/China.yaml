@@ -1,7 +1,7 @@
 # NAME: China
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/China.yaml
 # EXTRA: Xiaohongshu / RedNote suffixes merged
-# SYNCED: 2026-12-19 06:00:33 UTC
+# SYNCED: 2026-12-20 05:59:49 UTC
 no_resolve: true
 domain_set:
 - api.blipsandchitz.me
@@ -4993,6 +4993,7 @@ domain_suffix_set:
 - steamchina.com
 - steampp.net
 - steamserver.net
+- stepfun.com
 - stkfanli.com
 - sto-express.com
 - stockstar.com
@@ -5513,6 +5514,7 @@ domain_suffix_set:
 - unisdigital.com
 - unisemicon.com
 - unisoc.com
+- unisound.com
 - unispc.com
 - uniswdc.com
 - uoj.ac
