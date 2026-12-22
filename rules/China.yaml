@@ -1,7 +1,7 @@
 # NAME: China
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/China.yaml
 # EXTRA: Xiaohongshu / RedNote suffixes merged
-# SYNCED: 2026-12-21 07:01:51 UTC
+# SYNCED: 2026-12-22 07:26:52 UTC
 no_resolve: true
 domain_set:
 - api.blipsandchitz.me
@@ -7057,6 +7057,7 @@ ip_cidr_set:
 - 103.239.152.0/22
 - 103.239.184.0/22
 - 103.239.192.0/22
+- 103.239.204.0/23
 - 103.239.244.0/22
 - 103.239.68.0/22
 - 103.24.116.0/22
@@ -10141,6 +10142,8 @@ ip_cidr_set:
 - 43.255.184.0/22
 - 43.255.200.0/22
 - 43.255.224.0/22
+- 43.255.229.0/24
+- 43.255.230.0/23
 - 43.255.68.0/22
 - 43.255.84.0/22
 - 43.255.96.0/22
@@ -10222,6 +10225,7 @@ ip_cidr_set:
 - 45.254.8.0/22
 - 45.40.192.0/18
 - 45.61.200.0/23
+- 45.61.226.0/24
 - 45.65.20.0/22
 - 45.67.223.0/24
 - 45.81.34.0/24
