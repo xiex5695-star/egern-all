@@ -1,7 +1,7 @@
 # NAME: China
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/China.yaml
 # EXTRA: Xiaohongshu / RedNote suffixes merged
-# SYNCED: 2026-12-23 06:58:54 UTC
+# SYNCED: 2026-12-24 07:13:56 UTC
 no_resolve: true
 domain_set:
 - api.blipsandchitz.me
@@ -356,6 +356,7 @@ domain_suffix_set:
 - 71acg.com
 - 71acg.net
 - 71edge.com
+- 71edge.net
 - 71shi.net
 - 7230.com
 - 72byte.com

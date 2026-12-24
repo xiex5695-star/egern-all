@@ -1,7 +1,7 @@
 # NAME: China_Domain
 # DESC: Domain-only subset of China.yaml for Egern DNS forward
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/China.yaml
-# SYNCED: 2026-12-20 05:59:50 UTC
+# SYNCED: 2026-12-24 07:13:57 UTC
 domain_set:
 - api.blipsandchitz.me
 - client.amplifi.com
@@ -355,6 +355,7 @@ domain_suffix_set:
 - 71acg.com
 - 71acg.net
 - 71edge.com
+- 71edge.net
 - 71shi.net
 - 7230.com
 - 72byte.com

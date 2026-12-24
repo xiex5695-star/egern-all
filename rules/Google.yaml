@@ -1,7 +1,7 @@
 # NAME: Google
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/Google.yaml
 # SANITIZED: removed 28 polluted/conflicting entries
-# SYNCED: 2026-12-21 07:01:49 UTC
+# SYNCED: 2026-12-24 07:13:53 UTC
 no_resolve: true
 domain_set:
 - google-ohttp-relay-safebrowsing.fastly-edge.com
@@ -28,10 +28,6 @@ domain_suffix_set:
 - adwords.com
 - adwordsexpress.com
 - ai.studio
-- amp.dev
-- ampproject.com
-- ampproject.net
-- ampproject.org
 - and
 - android
 - android.com
@@ -134,6 +130,7 @@ domain_suffix_set:
 - bumptop.net
 - bumptop.org
 - bumptunes.com
+- calicolabs.com
 - campuslondon.com
 - capitalg.com
 - certificate-transparency.dev
@@ -243,6 +240,7 @@ domain_suffix_set:
 - getbumptop.com
 - getmdl.io
 - getoutline.org
+- gfiber.com
 - ggoogle.com
 - ggpht.cn
 - ggpht.com
@@ -541,6 +539,7 @@ domain_suffix_set:
 - idx.dev
 - igoogle.com
 - impermium.com
+- isomorphiclabs.com
 - itasoftware.com
 - j2objc.org
 - jibemobile.com
@@ -671,12 +670,14 @@ domain_suffix_set:
 - web.dev
 - webappfieldguide.com
 - webmproject.org
+- webpass.net
 - webpkgcache.com
 - webrtc.org
 - weltweitwachsen.de
 - whatbrowser.org
 - whats.new
 - widevine.com
+- wing.com
 - withgoogle.com
 - withyoutube.com
 - womenwill.com

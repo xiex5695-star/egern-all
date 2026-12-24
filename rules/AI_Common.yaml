@@ -1,7 +1,7 @@
 # NAME: AI_Common
 # DESC: SukkaW AIGC Ruleset (Clean)
 # SOURCE: https://ruleset.skk.moe/List/non_ip/ai.conf
-# SYNCED: 2026-12-18 06:23:27 UTC
+# SYNCED: 2026-12-24 07:13:57 UTC
 domain_set:
 - claude.site
 - ai.google.dev
@@ -19,6 +19,7 @@ domain_set:
 - bridge.claudeusercontent.com
 - server.self-serve.windsurf.com
 - robinfrontend-pa.googleapis.com
+- geminiweb-pa.clients6.google.com
 - alkalicore-pa.clients6.google.com
 - daily-cloudcode-pa.googleapis.com
 - daily-cloudcode-pa.sandbox.googleapis.com
