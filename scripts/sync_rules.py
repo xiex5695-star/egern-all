@@ -51,6 +51,43 @@ LOON_EXTRA_SOURCES = [
     ("Binance.yaml", f"{VALIUMLOVE_BASE}/Binance.yaml", 20),
 ]
 
+V2FLY_DLC_BASE = "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data"
+BM7_LOON_BASE = "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon"
+
+# 多上游合并生成 Loon 原生 .list（任一子源失败则保留旧文件，防止漏站）
+LOON_MERGED_SOURCES = [
+    {
+        "name": "ACG_Extra",
+        "min_count": 60,
+        "v2fly_urls": [
+            f"{V2FLY_DLC_BASE}/18comic",
+            f"{V2FLY_DLC_BASE}/ehentai",
+            f"{V2FLY_DLC_BASE}/missav",
+            f"{V2FLY_DLC_BASE}/javdb",
+            f"{V2FLY_DLC_BASE}/javbus",
+        ],
+        "list_urls": [
+            f"{BM7_LOON_BASE}/Picacg/Picacg.list",
+            f"{BM7_LOON_BASE}/EHGallery/EHGallery.list",
+        ],
+        "extra_rules": {
+            "domain_set": [
+                "surrit.com",
+            ],
+            "domain_suffix_set": [
+                "cheqiao.cc",
+            ],
+            "domain_keyword_set": [
+                "18comic",
+                "jmcomic",
+                "cdn-msp",
+                "picacomic",
+                "javdb",
+            ],
+        },
+    },
+]
+
 # 补齐 Amazon 可能缺失的官方短链后缀
 AMAZON_EXTRA_SUFFIXES = [
     "a.co",
@@ -308,6 +345,92 @@ def convert_list_to_egern_yaml(raw: str, name: str, source_url: str, desc: str) 
     return header + body, doc, total
 
 
+def parse_v2fly_dlc_into_buckets(raw: str, add_fn) -> None:
+    """解析 v2fly/domain-list-community 单文件规则（跳过 regexp:/include:，剥离 @attr）。"""
+    for raw_line in raw.splitlines():
+        line = raw_line.split("#", 1)[0].strip()
+        if not line:
+            continue
+        # 去掉末尾属性标签（如 @cn / @ads）
+        token = line.split()[0].strip()
+        if not token:
+            continue
+        lower = token.lower()
+        if lower.startswith(("include:", "regexp:")):
+            continue
+        if lower.startswith("full:"):
+            add_fn("domain_set", token[5:].strip())
+        elif lower.startswith("keyword:"):
+            add_fn("domain_keyword_set", token[8:].strip())
+        elif lower.startswith("domain:"):
+            add_fn("domain_suffix_set", token[7:].strip())
+        elif ":" not in token:
+            add_fn("domain_suffix_set", token)
+
+
+def build_merged_loon_source(spec: dict) -> tuple[str, int]:
+    """合并多个 v2fly / Loon .list 上游与自定义兜底项，经统一防污染校验生成 Loon .list。"""
+    buckets: dict[str, list[str]] = {
+        "domain_set": [],
+        "domain_suffix_set": [],
+        "domain_keyword_set": [],
+        "domain_wildcard_set": [],
+        "ip_cidr_set": [],
+        "ip_cidr6_set": [],
+        "asn_set": [],
+    }
+    seen: dict[str, set[str]] = {k: set() for k in buckets}
+
+    def add(key: str, val: str) -> None:
+        val = val.strip()
+        if val and val not in seen[key]:
+            seen[key].add(val)
+            buckets[key].append(val)
+
+    for url in spec.get("v2fly_urls", []):
+        parse_v2fly_dlc_into_buckets(fetch_text(url), add)
+
+    for url in spec.get("list_urls", []):
+        raw = fetch_text(url)
+        for raw_line in raw.splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith(("#", ";", "//")):
+                continue
+            parts = [p.strip() for p in line.split(",")]
+            if len(parts) < 2:
+                continue
+            rtype, val = parts[0].upper(), parts[1]
+            if rtype == "DOMAIN":
+                add("domain_set", val)
+            elif rtype == "DOMAIN-SUFFIX":
+                add("domain_suffix_set", val)
+            elif rtype == "DOMAIN-KEYWORD":
+                add("domain_keyword_set", val)
+            elif rtype == "DOMAIN-WILDCARD":
+                add("domain_wildcard_set", val)
+            elif rtype == "IP-CIDR":
+                add("ip_cidr_set", val)
+            elif rtype == "IP-CIDR6":
+                add("ip_cidr6_set", val)
+            elif rtype == "IP-ASN":
+                add("asn_set", val)
+
+    for key, vals in (spec.get("extra_rules") or {}).items():
+        for val in vals:
+            add(key, val)
+
+    doc: dict[str, object] = {}
+    for k, items in buckets.items():
+        if items:
+            doc[k] = sorted(items)
+    name = spec["name"]
+    filename = f"{name}.yaml"
+    doc, _ = sanitize_egern_doc(filename, doc)
+    validate_egern_doc(filename, doc)
+    src_desc = "merged(" + ", ".join(spec.get("v2fly_urls", []) + spec.get("list_urls", [])) + ")"
+    return egern_doc_to_loon_list(doc, name, src_desc)
+
+
 def main() -> int:
     updated = 0
     failed = 0
@@ -472,9 +595,26 @@ def main() -> int:
             failed += 1
             print(f"[WARN]    {filename} skipped: {e}", file=sys.stderr)
 
+    for spec in LOON_MERGED_SOURCES:
+        loon_name = spec["name"]
+        min_count = spec["min_count"]
+        try:
+            loon_text, loon_count = build_merged_loon_source(spec)
+            if loon_count < min_count:
+                raise ValueError(f"Loon merged entry count {loon_count} < threshold {min_count}")
+            loon_dest = LOON_DIR / f"{loon_name}.list"
+            if write_if_changed(loon_dest, loon_text):
+                updated += 1
+                print(f"[UPDATED] loon/{loon_name}.list ({loon_count} rules, merged)")
+            else:
+                print(f"[SAME]    loon/{loon_name}.list ({loon_count} rules, merged)")
+        except Exception as e:
+            failed += 1
+            print(f"[WARN]    loon/{loon_name}.list skipped: {e}", file=sys.stderr)
+
     print(f"Summary: updated={updated}, failed={failed}")
     # 只要不是全部失败，就允许保留已有成功同步的文件
-    if failed == len(YAML_SOURCES) + len(LOON_EXTRA_SOURCES) + len(CONVERT_SOURCES):
+    if failed == len(YAML_SOURCES) + len(LOON_EXTRA_SOURCES) + len(CONVERT_SOURCES) + len(LOON_MERGED_SOURCES):
         return 1
     return 0
 
