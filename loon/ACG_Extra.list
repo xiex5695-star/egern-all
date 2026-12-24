@@ -1,8 +1,8 @@
 # NAME: ACG_Extra
 # FORMAT: Loon
 # SOURCE: merged(https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/18comic, https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/ehentai, https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/missav, https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/javdb, https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/javbus, https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Picacg/Picacg.list, https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/EHGallery/EHGallery.list)
-# TOTAL: 92
-# SYNCED: 2026-12-24 17:30:17 UTC
+# TOTAL: 112
+# SYNCED: 2026-12-24 17:43:32 UTC
 DOMAIN,surrit.com
 DOMAIN-SUFFIX,18comic-god.cc
 DOMAIN-SUFFIX,18comic-god.club
@@ -17,9 +17,17 @@ DOMAIN-SUFFIX,bikaa.xyz
 DOMAIN-SUFFIX,bikac.xyz
 DOMAIN-SUFFIX,bikaios.xyz
 DOMAIN-SUFFIX,cdnblackmyth.club
+DOMAIN-SUFFIX,cdnbtd.net
+DOMAIN-SUFFIX,cdngwc.cc
+DOMAIN-SUFFIX,cdngwc.club
+DOMAIN-SUFFIX,cdngwc.net
+DOMAIN-SUFFIX,cdnhjk.net
 DOMAIN-SUFFIX,cdnmhws.cc
 DOMAIN-SUFFIX,cdnmhwscc.vip
 DOMAIN-SUFFIX,cdnuc.vip
+DOMAIN-SUFFIX,cdnutc.cc
+DOMAIN-SUFFIX,cdnutc.club
+DOMAIN-SUFFIX,cdnutc.me
 DOMAIN-SUFFIX,cdnxxx-proxy.co
 DOMAIN-SUFFIX,cdnxxx-proxy.xyz
 DOMAIN-SUFFIX,cheqiao.cc
@@ -28,9 +36,11 @@ DOMAIN-SUFFIX,ehgt.org
 DOMAIN-SUFFIX,ehtracker.org
 DOMAIN-SUFFIX,ehwiki.org
 DOMAIN-SUFFIX,exhentai.org
+DOMAIN-SUFFIX,gold-usergeneratedcontent.net
 DOMAIN-SUFFIX,hath.network
 DOMAIN-SUFFIX,hentaiathome.net
 DOMAIN-SUFFIX,hentaiverse.org
+DOMAIN-SUFFIX,hitomi.la
 DOMAIN-SUFFIX,jav.app
 DOMAIN-SUFFIX,javbus.com
 DOMAIN-SUFFIX,javbus22.com
@@ -75,6 +85,9 @@ DOMAIN-SUFFIX,jmcomic1.me
 DOMAIN-SUFFIX,jmcomic1.mobi
 DOMAIN-SUFFIX,jmcomic1.rocks
 DOMAIN-SUFFIX,jmcomic2.moe
+DOMAIN-SUFFIX,jmcomicgo.org
+DOMAIN-SUFFIX,jmdanjonproxy.vip
+DOMAIN-SUFFIX,jmdanjonproxy.xyz
 DOMAIN-SUFFIX,manhuabika.com
 DOMAIN-SUFFIX,missav.ai
 DOMAIN-SUFFIX,missav.com
@@ -83,6 +96,9 @@ DOMAIN-SUFFIX,missav.uno
 DOMAIN-SUFFIX,missav.vip
 DOMAIN-SUFFIX,missav.ws
 DOMAIN-SUFFIX,missav123.com
+DOMAIN-SUFFIX,nhentai.net
+DOMAIN-SUFFIX,nhentai.to
+DOMAIN-SUFFIX,nhentai.xxx
 DOMAIN-SUFFIX,picacgp.com
 DOMAIN-SUFFIX,picacgy.com
 DOMAIN-SUFFIX,picacn.xyz
@@ -92,6 +108,10 @@ DOMAIN-SUFFIX,wikawika.xyz
 DOMAIN-KEYWORD,18comic
 DOMAIN-KEYWORD,cdn-msp
 DOMAIN-KEYWORD,javdb
+DOMAIN-KEYWORD,jmapibranch
+DOMAIN-KEYWORD,jmapinode
+DOMAIN-KEYWORD,jmapiproxy
 DOMAIN-KEYWORD,jmcomic
+DOMAIN-KEYWORD,jmdanjonproxy
 DOMAIN-KEYWORD,picacomic
 IP-CIDR,178.175.128.0/21,no-resolve

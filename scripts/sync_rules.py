@@ -53,12 +53,13 @@ LOON_EXTRA_SOURCES = [
 
 V2FLY_DLC_BASE = "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data"
 BM7_LOON_BASE = "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon"
+JM_CRAWLER_CONFIG_URL = "https://raw.githubusercontent.com/hect0x7/JMComic-Crawler-Python/master/src/jmcomic/jm_config.py"
 
-# 多上游合并生成 Loon 原生 .list（任一子源失败则保留旧文件，防止漏站）
+# 多上游合并生成 Loon 原生 .list（核心子源任一失败则保留旧文件，防止漏站）
 LOON_MERGED_SOURCES = [
     {
         "name": "ACG_Extra",
-        "min_count": 60,
+        "min_count": 80,
         "v2fly_urls": [
             f"{V2FLY_DLC_BASE}/18comic",
             f"{V2FLY_DLC_BASE}/ehentai",
@@ -70,19 +71,43 @@ LOON_MERGED_SOURCES = [
             f"{BM7_LOON_BASE}/Picacg/Picacg.list",
             f"{BM7_LOON_BASE}/EHGallery/EHGallery.list",
         ],
+        "jm_config_url": JM_CRAWLER_CONFIG_URL,
         "extra_rules": {
             "domain_set": [
                 "surrit.com",
             ],
             "domain_suffix_set": [
+                # 真机实抓禁漫最新 API / 分流域 + 发布页
+                "cdnbtd.net",
+                "cdngwc.cc",
+                "cdngwc.club",
+                "cdngwc.net",
+                "cdnhjk.net",
+                "cdnutc.cc",
+                "cdnutc.club",
+                "cdnutc.me",
+                "jmcomicgo.org",
+                "jmdanjonproxy.vip",
+                "jmdanjonproxy.xyz",
+                # Hitomi.la 与 nhentai
+                "gold-usergeneratedcontent.net",
+                "hitomi.la",
+                "nhentai.net",
+                "nhentai.to",
+                "nhentai.xxx",
+                # 原测试组项
                 "cheqiao.cc",
             ],
             "domain_keyword_set": [
                 "18comic",
-                "jmcomic",
                 "cdn-msp",
-                "picacomic",
                 "javdb",
+                "jmapibranch",
+                "jmapinode",
+                "jmapiproxy",
+                "jmcomic",
+                "jmdanjonproxy",
+                "picacomic",
             ],
         },
     },
@@ -368,6 +393,26 @@ def parse_v2fly_dlc_into_buckets(raw: str, add_fn) -> None:
             add_fn("domain_suffix_set", token)
 
 
+def parse_jm_config_into_buckets(raw: str, add_fn) -> int:
+    """从 JMComic-Crawler-Python 的 jm_config.py 提取 DOMAIN_API_LIST / DOMAIN_IMAGE_LIST 根域名。"""
+    added = 0
+    for block_name in ("DOMAIN_API_LIST", "DOMAIN_IMAGE_LIST"):
+        m = re.search(rf"{block_name}\s*=\s*shuffled\(\s*'''(.*?)'''\s*\)", raw, re.S)
+        if not m:
+            continue
+        for raw_line in m.group(1).splitlines():
+            host = raw_line.strip().lower()
+            if not host or host.startswith("#"):
+                continue
+            host = re.sub(r"^https?://", "", host).split("/", 1)[0]
+            # 去掉 www. 或 cdn-msp*. 子域前缀，保留根域（至少两段）
+            host = re.sub(r"^(?:www\.|cdn-msp\d*\.)", "", host)
+            if "." in host and re.fullmatch(r"[a-z0-9.-]+", host):
+                add_fn("domain_suffix_set", host)
+                added += 1
+    return added
+
+
 def build_merged_loon_source(spec: dict) -> tuple[str, int]:
     """合并多个 v2fly / Loon .list 上游与自定义兜底项，经统一防污染校验生成 Loon .list。"""
     buckets: dict[str, list[str]] = {
@@ -414,6 +459,13 @@ def build_merged_loon_source(spec: dict) -> tuple[str, int]:
                 add("ip_cidr6_set", val)
             elif rtype == "IP-ASN":
                 add("asn_set", val)
+
+    jm_url = spec.get("jm_config_url")
+    if jm_url:
+        try:
+            parse_jm_config_into_buckets(fetch_text(jm_url), add)
+        except Exception as e:
+            print(f"[WARN]    optional jm_config skipped: {e}", file=sys.stderr)
 
     for key, vals in (spec.get("extra_rules") or {}).items():
         for val in vals:
