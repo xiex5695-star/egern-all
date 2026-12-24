@@ -1,7 +1,7 @@
 # NAME: China_Domain
 # DESC: Domain-only subset of China.yaml for Egern DNS forward
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/China.yaml
-# SYNCED: 2026-12-24 07:13:57 UTC
+# SYNCED: 2026-12-24 09:20:24 UTC
 domain_set:
 - api.blipsandchitz.me
 - client.amplifi.com
@@ -1081,6 +1081,7 @@ domain_suffix_set:
 - bytedns7.com
 - bytednsdoc.com
 - bytedsocial.com
+- bytedtos.com
 - byteeffecttos.com
 - bytefae.com
 - bytefast.net

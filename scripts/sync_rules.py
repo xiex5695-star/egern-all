@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""自动同步上游规则并校验转换为 Egern 原生 YAML 格式。"""
+"""自动同步上游规则并校验转换为 Egern 原生 YAML 与 Loon .list 格式。"""
 
 from __future__ import annotations
 
@@ -13,6 +13,8 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RULES_DIR = ROOT / "rules"
 RULES_DIR.mkdir(parents=True, exist_ok=True)
+LOON_DIR = ROOT / "loon"
+LOON_DIR.mkdir(parents=True, exist_ok=True)
 
 VALIUMLOVE_BASE = "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern"
 
@@ -43,8 +45,20 @@ YAML_SOURCES = [
     ("China.yaml", f"{VALIUMLOVE_BASE}/China.yaml", 3000),
 ]
 
-# 补齐 China.yaml 可能缺失的主流国内/小红书海外号(RedNote)常用后缀
+# 仅生成 Loon .list 的额外上游清单（Egern 未订阅但 Loon 使用）
+LOON_EXTRA_SOURCES = [
+    ("Pixiv.yaml", f"{VALIUMLOVE_BASE}/Pixiv.yaml", 5),
+    ("Binance.yaml", f"{VALIUMLOVE_BASE}/Binance.yaml", 20),
+]
+
+# 补齐 Amazon 可能缺失的官方短链后缀
+AMAZON_EXTRA_SUFFIXES = [
+    "a.co",
+]
+
+# 补齐 China.yaml 可能缺失的主流国内/小红书海外号(RedNote)/字节 CDN 常用后缀
 CHINA_EXTRA_SUFFIXES = [
+    "bytedtos.com",
     "fengkongbao.com",
     "fengkongcloud.com",
     "rednote.com",
@@ -190,7 +204,47 @@ def write_if_changed(path: pathlib.Path, content: str) -> bool:
     return True
 
 
-def convert_list_to_egern_yaml(raw: str, name: str, source_url: str, desc: str) -> tuple[str, int]:
+def egern_doc_to_loon_list(parsed: dict, name: str, source_url: str) -> tuple[str, int]:
+    """将已清洗校验的 Egern 规则字典转换为 Loon 原生 .list 格式。"""
+    key_map = (
+        ("domain_set", "DOMAIN", False),
+        ("domain_suffix_set", "DOMAIN-SUFFIX", False),
+        ("domain_keyword_set", "DOMAIN-KEYWORD", False),
+        ("domain_wildcard_set", "DOMAIN-WILDCARD", False),
+        ("user_agent_set", "USER-AGENT", False),
+        ("url_regex_set", "URL-REGEX", False),
+        ("dest_port_set", "DEST-PORT", False),
+        ("ip_cidr_set", "IP-CIDR", True),
+        ("ip_cidr6_set", "IP-CIDR6", True),
+        ("asn_set", "IP-ASN", True),
+        ("geoip_set", "GEOIP", False),
+    )
+    lines: list[str] = []
+    seen: set[str] = set()
+    for key, rtype, no_resolve in key_map:
+        items = parsed.get(key)
+        if not isinstance(items, list):
+            continue
+        for raw_val in items:
+            val = str(raw_val).strip()
+            if not val:
+                continue
+            line = f"{rtype},{val},no-resolve" if no_resolve else f"{rtype},{val}"
+            if line not in seen:
+                seen.add(line)
+                lines.append(line)
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+    header = (
+        f"# NAME: {name}\n"
+        f"# FORMAT: Loon\n"
+        f"# SOURCE: {source_url}\n"
+        f"# TOTAL: {len(lines)}\n"
+        f"# SYNCED: {now}\n"
+    )
+    return header + "\n".join(lines) + "\n", len(lines)
+
+
+def convert_list_to_egern_yaml(raw: str, name: str, source_url: str, desc: str) -> tuple[str, dict, int]:
     buckets: dict[str, list[str]] = {
         "domain_set": [],
         "domain_suffix_set": [],
@@ -251,7 +305,7 @@ def convert_list_to_egern_yaml(raw: str, name: str, source_url: str, desc: str) 
         f"# SYNCED: {now}\n"
     )
     body = yaml.safe_dump(doc, allow_unicode=True, sort_keys=False)
-    return header + body, total
+    return header + body, doc, total
 
 
 def main() -> int:
@@ -285,6 +339,27 @@ def main() -> int:
                 )
             else:
                 out_text = raw if raw.endswith("\n") else raw + "\n"
+            if filename == "Amazon.yaml":
+                suffixes = list(parsed.get("domain_suffix_set") or [])
+                seen_suf = set(suffixes)
+                added = []
+                for s in AMAZON_EXTRA_SUFFIXES:
+                    if s not in seen_suf:
+                        suffixes.append(s)
+                        seen_suf.add(s)
+                        added.append(s)
+                if added:
+                    suffixes.sort()
+                    parsed["domain_suffix_set"] = suffixes
+                    count = count_egern_entries(parsed)
+                    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+                    out_text = (
+                        f"# NAME: Amazon\n"
+                        f"# SOURCE: {url}\n"
+                        f"# EXTRA: Official short link suffixes merged\n"
+                        f"# SYNCED: {now}\n"
+                        + yaml.safe_dump(parsed, allow_unicode=True, sort_keys=False)
+                    )
             if filename == "China.yaml":
                 suffixes = list(parsed.get("domain_suffix_set") or [])
                 seen_suf = set(suffixes)
@@ -302,7 +377,7 @@ def main() -> int:
                     out_text = (
                         f"# NAME: China\n"
                         f"# SOURCE: {url}\n"
-                        f"# EXTRA: Xiaohongshu / RedNote suffixes merged\n"
+                        f"# EXTRA: Xiaohongshu / RedNote / ByteDance CDN suffixes merged\n"
                         f"# SYNCED: {now}\n"
                         + yaml.safe_dump(parsed, allow_unicode=True, sort_keys=False)
                     )
@@ -329,15 +404,52 @@ def main() -> int:
                 print(f"[UPDATED] {filename} ({count} rules)")
             else:
                 print(f"[SAME]    {filename} ({count} rules)")
+
+            # 同步生成对应 Loon .list
+            loon_name = filename[:-5]
+            loon_text, loon_count = egern_doc_to_loon_list(parsed, loon_name, url)
+            if loon_count < min_count:
+                raise ValueError(f"Loon entry count {loon_count} < threshold {min_count}")
+            loon_dest = LOON_DIR / f"{loon_name}.list"
+            if write_if_changed(loon_dest, loon_text):
+                updated += 1
+                print(f"[UPDATED] loon/{loon_name}.list ({loon_count} rules)")
+            else:
+                print(f"[SAME]    loon/{loon_name}.list ({loon_count} rules)")
         except Exception as e:
             failed += 1
             print(f"[WARN]    {filename} skipped: {e}", file=sys.stderr)
+
+    for filename, url, min_count in LOON_EXTRA_SOURCES:
+        loon_name = filename[:-5]
+        try:
+            raw = fetch_text(url)
+            parsed = yaml.safe_load(raw)
+            if not isinstance(parsed, dict):
+                raise ValueError("YAML root is not a mapping")
+            unknown = set(parsed.keys()) - VALID_EGERN_KEYS
+            if unknown:
+                raise ValueError(f"Unsupported keys: {unknown}")
+            parsed, _ = sanitize_egern_doc(filename, parsed)
+            validate_egern_doc(filename, parsed)
+            loon_text, loon_count = egern_doc_to_loon_list(parsed, loon_name, url)
+            if loon_count < min_count:
+                raise ValueError(f"Loon entry count {loon_count} < threshold {min_count}")
+            loon_dest = LOON_DIR / f"{loon_name}.list"
+            if write_if_changed(loon_dest, loon_text):
+                updated += 1
+                print(f"[UPDATED] loon/{loon_name}.list ({loon_count} rules)")
+            else:
+                print(f"[SAME]    loon/{loon_name}.list ({loon_count} rules)")
+        except Exception as e:
+            failed += 1
+            print(f"[WARN]    loon/{loon_name}.list skipped: {e}", file=sys.stderr)
 
     for filename, url, min_count, desc in CONVERT_SOURCES:
         dest = RULES_DIR / filename
         try:
             raw = fetch_text(url)
-            content, count = convert_list_to_egern_yaml(raw, filename[:-5], url, desc)
+            content, doc, count = convert_list_to_egern_yaml(raw, filename[:-5], url, desc)
             if count < min_count:
                 raise ValueError(f"Entry count {count} < threshold {min_count}")
             if write_if_changed(dest, content):
@@ -345,13 +457,24 @@ def main() -> int:
                 print(f"[UPDATED] {filename} ({count} rules, converted)")
             else:
                 print(f"[SAME]    {filename} ({count} rules, converted)")
+
+            loon_name = filename[:-5]
+            loon_text, loon_count = egern_doc_to_loon_list(doc, loon_name, url)
+            if loon_count < min_count:
+                raise ValueError(f"Loon entry count {loon_count} < threshold {min_count}")
+            loon_dest = LOON_DIR / f"{loon_name}.list"
+            if write_if_changed(loon_dest, loon_text):
+                updated += 1
+                print(f"[UPDATED] loon/{loon_name}.list ({loon_count} rules)")
+            else:
+                print(f"[SAME]    loon/{loon_name}.list ({loon_count} rules)")
         except Exception as e:
             failed += 1
             print(f"[WARN]    {filename} skipped: {e}", file=sys.stderr)
 
     print(f"Summary: updated={updated}, failed={failed}")
     # 只要不是全部失败，就允许保留已有成功同步的文件
-    if failed == len(YAML_SOURCES) + len(CONVERT_SOURCES):
+    if failed == len(YAML_SOURCES) + len(LOON_EXTRA_SOURCES) + len(CONVERT_SOURCES):
         return 1
     return 0
 

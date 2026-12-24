@@ -1,0 +1,10 @@
+# NAME: Grok
+# FORMAT: Loon
+# SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/Grok.yaml
+# TOTAL: 5
+# SYNCED: 2026-12-24 09:20:19 UTC
+DOMAIN-SUFFIX,grok.com
+DOMAIN-SUFFIX,grok.x.com
+DOMAIN-SUFFIX,grokbot.com
+DOMAIN-SUFFIX,grokipedia.com
+DOMAIN-SUFFIX,x.ai

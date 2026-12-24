@@ -1,7 +1,7 @@
 # NAME: China
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/China.yaml
-# EXTRA: Xiaohongshu / RedNote suffixes merged
-# SYNCED: 2026-12-24 07:13:56 UTC
+# EXTRA: Xiaohongshu / RedNote / ByteDance CDN suffixes merged
+# SYNCED: 2026-12-24 09:20:24 UTC
 no_resolve: true
 domain_set:
 - api.blipsandchitz.me
@@ -1082,6 +1082,7 @@ domain_suffix_set:
 - bytedns7.com
 - bytednsdoc.com
 - bytedsocial.com
+- bytedtos.com
 - byteeffecttos.com
 - bytefae.com
 - bytefast.net

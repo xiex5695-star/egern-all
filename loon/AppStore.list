@@ -1,0 +1,7 @@
+# NAME: AppStore
+# FORMAT: Loon
+# SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/AppStore.yaml
+# TOTAL: 2
+# SYNCED: 2026-12-24 09:20:23 UTC
+DOMAIN,apps.apple.com
+DOMAIN,itunes.apple.com
