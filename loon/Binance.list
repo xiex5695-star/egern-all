@@ -1,8 +1,8 @@
 # NAME: Binance
 # FORMAT: Loon
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/Binance.yaml
-# TOTAL: 48
-# SYNCED: 2026-12-24 09:20:25 UTC
+# TOTAL: 49
+# SYNCED: 2026-12-25 07:32:01 UTC
 DOMAIN,zftksc.cdn-settings.appsflyersdk.com
 DOMAIN,zftksc.launches.appsflyersdk.com
 DOMAIN-SUFFIX,appsflayer.com
@@ -19,6 +19,7 @@ DOMAIN-SUFFIX,binance.us
 DOMAIN-SUFFIX,binance.vision
 DOMAIN-SUFFIX,binanceapi.com
 DOMAIN-SUFFIX,binancecnt.com
+DOMAIN-SUFFIX,binancefuture.com
 DOMAIN-SUFFIX,binanceru.net
 DOMAIN-SUFFIX,binancezh.be
 DOMAIN-SUFFIX,binancezh.biz
