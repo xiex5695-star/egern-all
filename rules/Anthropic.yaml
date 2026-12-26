@@ -2,7 +2,7 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-04 03:08:26
+# UPDATED: 2026-12-26 06:07:03
 # SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/anthropic.list https://raw.githubusercontent.com/jinxinkai/clash-ai-rules/refs/heads/master/Anthropic.yaml
 # LICENSE: MIT; 未声明许可证
 no_resolve: true
@@ -10,10 +10,10 @@ domain_set:
   - anthropic-com.ghost.io
   - anthropic.auth0.com
   - anthropic.com.cdn.cloudflare.net
-  - browser-intake-us5-datadoghq.com
   - cdn.growthbook.io
   - cdn.usefathom.com
   - http-intake.logs.us5.datadoghq.com
+  - o1158394.ingest.us.sentry.io
   - servd-anthropic-website.b-cdn.net
   - storage.googleapis.com
 domain_suffix_set:
@@ -47,7 +47,6 @@ domain_suffix_set:
   - modelcontextprotocol.net
   - modelcontextprotocol.org
   - muthos.com
-  - sentry.io
   - sillylittleguy.org
   - statsigapi.net
 domain_keyword_set:

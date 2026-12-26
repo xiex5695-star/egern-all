@@ -1,7 +1,7 @@
 # NAME: China_Domain
 # DESC: Domain-only subset of China.yaml for Egern DNS forward
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/China.yaml
-# SYNCED: 2026-12-24 09:20:24 UTC
+# SYNCED: 2026-12-26 07:05:34 UTC
 domain_set:
 - api.blipsandchitz.me
 - client.amplifi.com
@@ -2452,6 +2452,7 @@ domain_suffix_set:
 - geektool.top
 - geely.com
 - geetest.com
+- geevisit.com
 - gei6.com
 - geilicdn.com
 - gelaiyun.net
@@ -2541,6 +2542,7 @@ domain_suffix_set:
 - grzq.com
 - gsadds.com
 - gseen.com
+- gsensebot.com
 - gslbdns.com
 - gslbdns.net
 - gszq.com

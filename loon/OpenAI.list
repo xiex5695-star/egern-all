@@ -1,11 +1,13 @@
 # NAME: OpenAI
 # FORMAT: Loon
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/OpenAI.yaml
-# TOTAL: 55
-# SYNCED: 2026-12-24 09:20:18 UTC
+# TOTAL: 54
+# SYNCED: 2026-12-26 07:05:31 UTC
+DOMAIN,api.statsig.com
 DOMAIN,browser-intake-datadoghq.com
 DOMAIN,cdn.workos.com
 DOMAIN,challenges.cloudflare.com
+DOMAIN,client-api.arkoselabs.com
 DOMAIN,forwarder.workos.com
 DOMAIN,frontend-apps-multi-region.workos.com
 DOMAIN,images.workoscdn.com
@@ -24,14 +26,11 @@ DOMAIN,rum.browser-intake-datadoghq.com
 DOMAIN,setup.workos.com
 DOMAIN,workos.imgix.net
 DOMAIN-SUFFIX,ai.com
-DOMAIN-SUFFIX,api.statsig.com
 DOMAIN-SUFFIX,chat.com
 DOMAIN-SUFFIX,chatgpt.com
 DOMAIN-SUFFIX,chatgpt.livekit.cloud
 DOMAIN-SUFFIX,chatgpt.site
-DOMAIN-SUFFIX,client-api.arkoselabs.com
 DOMAIN-SUFFIX,crixet.com
-DOMAIN-SUFFIX,featuregates.org
 DOMAIN-SUFFIX,host.livekit.cloud
 DOMAIN-SUFFIX,intercom.io
 DOMAIN-SUFFIX,intercomcdn.com
