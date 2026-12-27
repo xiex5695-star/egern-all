@@ -1,7 +1,7 @@
 # NAME: China_Domain
 # DESC: Domain-only subset of China.yaml for Egern DNS forward
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/China.yaml
-# SYNCED: 2026-12-26 07:05:34 UTC
+# SYNCED: 2026-12-27 06:57:40 UTC
 domain_set:
 - api.blipsandchitz.me
 - client.amplifi.com
@@ -4976,6 +4976,7 @@ domain_suffix_set:
 - sslibrary.com
 - sspai.com
 - ssports.com
+- ssrcdn.com
 - stage1st.com
 - starbaby.cc
 - starbaby.com

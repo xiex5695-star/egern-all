@@ -1,8 +1,8 @@
 # NAME: China
 # FORMAT: Loon
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/China.yaml
-# TOTAL: 10514
-# SYNCED: 2026-12-26 07:05:35 UTC
+# TOTAL: 10516
+# SYNCED: 2026-12-27 06:57:40 UTC
 DOMAIN,api.blipsandchitz.me
 DOMAIN,client.amplifi.com
 DOMAIN,cn.download.nvidia.com
@@ -4975,6 +4975,7 @@ DOMAIN-SUFFIX,sslawy.com
 DOMAIN-SUFFIX,sslibrary.com
 DOMAIN-SUFFIX,sspai.com
 DOMAIN-SUFFIX,ssports.com
+DOMAIN-SUFFIX,ssrcdn.com
 DOMAIN-SUFFIX,stage1st.com
 DOMAIN-SUFFIX,starbaby.cc
 DOMAIN-SUFFIX,starbaby.com
@@ -8724,6 +8725,7 @@ IP-CIDR,163.61.178.0/23,no-resolve
 IP-CIDR,163.61.202.0/23,no-resolve
 IP-CIDR,163.61.214.0/23,no-resolve
 IP-CIDR,165.101.70.0/24,no-resolve
+IP-CIDR,165.99.4.0/24,no-resolve
 IP-CIDR,166.111.0.0/16,no-resolve
 IP-CIDR,167.139.0.0/16,no-resolve
 IP-CIDR,167.220.244.0/22,no-resolve
