@@ -1,8 +1,8 @@
 # NAME: Gemini
 # FORMAT: Loon
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/Gemini.yaml
-# TOTAL: 61
-# SYNCED: 2026-12-25 07:31:58 UTC
+# TOTAL: 63
+# SYNCED: 2026-12-28 07:54:45 UTC
 DOMAIN,aicode.clients.google.com
 DOMAIN,aicode.clients6.google.com
 DOMAIN,aicode.googleapis.com
@@ -32,6 +32,7 @@ DOMAIN,notebooklm-pa.googleapis.com
 DOMAIN,notebooklm.googleapis.com
 DOMAIN,proactivebackend-pa.googleapis.com
 DOMAIN,robinfrontend-pa.googleapis.com
+DOMAIN,stitch.googleapis.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
 DOMAIN-SUFFIX,ai.dev
@@ -63,4 +64,5 @@ DOMAIN-SUFFIX,notebooklm.google
 DOMAIN-SUFFIX,notebooklm.google.com
 DOMAIN-SUFFIX,opal.google
 DOMAIN-SUFFIX,opal.google.com
+DOMAIN-SUFFIX,stitch.google.com
 DOMAIN-SUFFIX,stitch.withgoogle.com

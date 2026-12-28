@@ -1,7 +1,7 @@
 # NAME: China_Domain
 # DESC: Domain-only subset of China.yaml for Egern DNS forward
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/China.yaml
-# SYNCED: 2026-12-27 06:57:40 UTC
+# SYNCED: 2026-12-28 07:54:49 UTC
 domain_set:
 - api.blipsandchitz.me
 - client.amplifi.com
@@ -66,8 +66,10 @@ domain_suffix_set:
 - 123624.com
 - 123641.com
 - 12365auto.com
+- 123684.com
 - 123842.com
 - 123860.com
+- 123865.com
 - 123912.com
 - 123952.com
 - 123957.com
@@ -471,6 +473,7 @@ domain_suffix_set:
 - acwing.com
 - adacpp.com
 - adbkwai.com
+- adcdownload.apple.com
 - adhuanxiao.com
 - adkwai.com
 - admin5.com
@@ -676,6 +679,7 @@ domain_suffix_set:
 - anytocopy.com
 - anywlan.com
 - aocde.com
+- aod.itunes.apple.com
 - aoshu.com
 - aotrip.net
 - aoyou.com
@@ -698,6 +702,8 @@ domain_suffix_set:
 - appeeres.com
 - appinn.com
 - appjiagu.com
+- appldnld.apple.com
+- appldnld.g.aaplimg.com
 - applogcdn.com
 - applysquare.com
 - applysquare.net
@@ -1270,6 +1276,9 @@ domain_suffix_set:
 - cdntips.net
 - cdrcb.com
 - cdrcbank.com
+- cds-cdn.v.aaplimg.com
+- cds.apple.com
+- cdsassets.apple.com
 - cdut.top
 - ceair.com
 - cebbank.com
@@ -1822,6 +1831,7 @@ domain_suffix_set:
 - dengguobi.com
 - deppon.com
 - develenv.com
+- devstreaming-cdn.apple.com
 - devui.design
 - dewu-inc.com
 - dewu-inner.com
@@ -1978,6 +1988,8 @@ domain_suffix_set:
 - douyuscdn.com
 - douyutv.com
 - downcc.com
+- download.developer.apple.com
+- download.windowsupdate.com
 - downxia.com
 - downyi.com
 - dpfile.com
@@ -3033,6 +3045,8 @@ domain_suffix_set:
 - intsig.com
 - intsig.net
 - ioppo.net
+- iosapps.itunes.apple.com
+- iosapps.itunes.g.aaplimg.com
 - iot-tencent.com
 - iotronic.tech
 - ip138.com
@@ -3941,6 +3955,7 @@ domain_suffix_set:
 - meloong.com
 - mengtuoshi.wang
 - merach.com
+- mesu.apple.com
 - meta.law
 - metalrevolution.com
 - metatrader4.com
@@ -4104,6 +4119,7 @@ domain_suffix_set:
 - muyewx.com
 - muzhiwan.com
 - mvad.com
+- mvod.itunes.apple.com
 - mwcdns.com
 - mwcloudcdn.com
 - mxbc.com
@@ -4320,8 +4336,11 @@ domain_suffix_set:
 - originalstatic.com
 - originalvod.com
 - osbdf.com
+- oscdn.apple.com
 - oschina.net
 - oshwhub.com
+- osxapps.itunes.apple.com
+- osxapps.itunes.g.aaplimg.com
 - ottcn.com
 - oupeng.com
 - ourbits.club
@@ -5003,6 +5022,7 @@ domain_suffix_set:
 - stockstar.com
 - stointl.com
 - stosolution.com
+- streamingaudio.itunes.apple.com
 - stzy.com
 - suanya.com
 - sui.com
@@ -5029,6 +5049,9 @@ domain_suffix_set:
 - suu-fun.com
 - suufun.com
 - suzuki-china.com
+- swcdn.apple.com
+- swcdn.g.aaplimg.com
+- swdist.apple.com
 - swhysc.com
 - swsmu.com
 - sxcxldjy.com
@@ -5528,6 +5551,8 @@ domain_suffix_set:
 - upai.com
 - upaiyun.com
 - upcdn.net
+- updates-http.cdn-apple.com
+- updates.cdn-apple.com
 - upe.net
 - upfos.com
 - upsort.com

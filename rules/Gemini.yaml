@@ -2,7 +2,7 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-25 06:19:25
+# UPDATED: 2026-12-28 06:51:30
 # SOURCES: https://github.com/v2fly/domain-list-community
 # LICENSE: MIT
 domain_set:
@@ -35,6 +35,7 @@ domain_set:
   - notebooklm.googleapis.com
   - proactivebackend-pa.googleapis.com
   - robinfrontend-pa.googleapis.com
+  - stitch.googleapis.com
   - webchannel-alkalimakersuite-pa.clients.google.com
   - webchannel-alkalimakersuite-pa.clients6.google.com
 domain_suffix_set:
@@ -67,4 +68,5 @@ domain_suffix_set:
   - notebooklm.google.com
   - opal.google
   - opal.google.com
+  - stitch.google.com
   - stitch.withgoogle.com
