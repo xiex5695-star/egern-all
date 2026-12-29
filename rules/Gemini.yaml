@@ -2,7 +2,7 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-28 06:51:30
+# UPDATED: 2026-12-29 07:19:44
 # SOURCES: https://github.com/v2fly/domain-list-community
 # LICENSE: MIT
 domain_set:
@@ -57,6 +57,7 @@ domain_suffix_set:
   - gemini.gstatic.com
   - gemma.ai
   - generativeai.google
+  - google.ai
   - jules.google
   - jules.google.com
   - labs.google

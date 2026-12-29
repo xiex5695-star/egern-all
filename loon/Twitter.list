@@ -1,8 +1,9 @@
 # NAME: Twitter
 # FORMAT: Loon
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/Twitter.yaml
-# TOTAL: 36
-# SYNCED: 2026-12-24 09:20:20 UTC
+# TOTAL: 37
+# SYNCED: 2026-12-29 07:58:59 UTC
+DOMAIN,o30969.ingest.us.sentry.io
 DOMAIN-SUFFIX,ads-twitter.com
 DOMAIN-SUFFIX,cms-twdigitalassets.com
 DOMAIN-SUFFIX,grok.com

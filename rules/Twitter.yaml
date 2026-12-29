@@ -2,10 +2,12 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-04 04:20:05
+# UPDATED: 2026-12-29 07:19:44
 # SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Twitter.list https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Twitter.yaml https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Twitter.list https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/SNS/Twitter.list
 # LICENSE: MIT; CC BY-SA 4.0; 未声明许可证
 no_resolve: true
+domain_set:
+  - o30969.ingest.us.sentry.io
 domain_suffix_set:
   - ads-twitter.com
   - cms-twdigitalassets.com
