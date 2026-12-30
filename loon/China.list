@@ -1,8 +1,8 @@
 # NAME: China
 # FORMAT: Loon
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/China.yaml
-# TOTAL: 10558
-# SYNCED: 2026-12-29 07:59:01 UTC
+# TOTAL: 10555
+# SYNCED: 2026-12-30 07:46:16 UTC
 DOMAIN,api.blipsandchitz.me
 DOMAIN,client.amplifi.com
 DOMAIN,cn.download.nvidia.com
@@ -7007,7 +7007,6 @@ IP-CIDR,103.205.252.0/22,no-resolve
 IP-CIDR,103.205.4.0/22,no-resolve
 IP-CIDR,103.207.228.0/22,no-resolve
 IP-CIDR,103.208.12.0/22,no-resolve
-IP-CIDR,103.208.48.0/22,no-resolve
 IP-CIDR,103.209.112.0/22,no-resolve
 IP-CIDR,103.209.136.0/22,no-resolve
 IP-CIDR,103.21.116.0/22,no-resolve
@@ -8770,7 +8769,6 @@ IP-CIDR,163.61.178.0/23,no-resolve
 IP-CIDR,163.61.202.0/23,no-resolve
 IP-CIDR,163.61.214.0/23,no-resolve
 IP-CIDR,165.101.70.0/24,no-resolve
-IP-CIDR,165.99.4.0/24,no-resolve
 IP-CIDR,166.111.0.0/16,no-resolve
 IP-CIDR,167.139.0.0/16,no-resolve
 IP-CIDR,167.220.244.0/22,no-resolve
@@ -9941,7 +9939,6 @@ IP-CIDR,27.0.128.0/24,no-resolve
 IP-CIDR,27.0.130.0/23,no-resolve
 IP-CIDR,27.0.164.0/22,no-resolve
 IP-CIDR,27.0.204.0/22,no-resolve
-IP-CIDR,27.0.208.0/21,no-resolve
 IP-CIDR,27.0.80.0/21,no-resolve
 IP-CIDR,27.106.204.0/22,no-resolve
 IP-CIDR,27.109.124.0/22,no-resolve
