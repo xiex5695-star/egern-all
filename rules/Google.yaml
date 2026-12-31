@@ -1,7 +1,7 @@
 # NAME: Google
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/Google.yaml
 # SANITIZED: removed 28 polluted/conflicting entries
-# SYNCED: 2026-12-29 07:58:59 UTC
+# SYNCED: 2026-12-31 07:48:42 UTC
 no_resolve: true
 domain_set:
 - google-ohttp-relay-safebrowsing.fastly-edge.com
@@ -19,6 +19,7 @@ domain_suffix_set:
 - admeld.com
 - admob-cn.com
 - admob.com
+- adsbygoogle.com
 - adsense.com
 - adsensecustomsearchads.com
 - adsenseformobileapps.com
@@ -475,6 +476,7 @@ domain_suffix_set:
 - googlefiber.net
 - googlefinland.com
 - googleflights-cn.net
+- googlegroups.com
 - googlemail.com
 - googlemaps.com
 - googlemashups.com
