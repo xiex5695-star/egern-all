@@ -1,8 +1,8 @@
 # NAME: Apple
 # FORMAT: Loon
 # SOURCE: https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/rules/Egern/Apple.yaml
-# TOTAL: 1453
-# SYNCED: 2026-12-24 09:20:23 UTC
+# TOTAL: 1457
+# SYNCED: 2027-01-02 07:38:39 UTC
 DOMAIN,appleworldwidedeveloper.hb-api.omtrdc.net
 DOMAIN,appleworldwidedeveloper.sc.omtrdc.net
 DOMAIN,beatselectronicsllc.tt.omtrdc.net
@@ -1454,5 +1454,9 @@ IP-CIDR,205.180.175.0/24,no-resolve
 IP-CIDR,63.92.224.0/19,no-resolve
 IP-CIDR,65.199.22.0/23,no-resolve
 IP-CIDR6,2403:300::/32,no-resolve
+IP-CIDR6,2403:300:a42::/48,no-resolve
+IP-CIDR6,2403:300:a51::/48,no-resolve
 IP-CIDR6,2620:149::/32,no-resolve
+IP-CIDR6,2620:149:a44::/48,no-resolve
 IP-CIDR6,2a01:b740::/32,no-resolve
+IP-CIDR6,2a01:b740:a42::/48,no-resolve

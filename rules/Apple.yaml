@@ -2,7 +2,7 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-18 05:32:22
+# UPDATED: 2027-01-02 06:39:27
 # SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Apple.yaml https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Apple.list https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/Apple.list https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/apple.txt https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/apple.txt https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Apple.yaml https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Apple.list https://ruleset.skk.moe/List/non_ip/apple_services.conf
 # LICENSE: MIT; CC BY-SA 4.0; 未声明许可证; GPL-3.0; AGPL-3.0
 no_resolve: true
@@ -1463,5 +1463,9 @@ ip_cidr_set:
   - 65.199.22.0/23
 ip_cidr6_set:
   - "2403:300::/32"
+  - "2403:300:a42::/48"
+  - "2403:300:a51::/48"
   - "2620:149::/32"
+  - "2620:149:a44::/48"
   - "2a01:b740::/32"
+  - "2a01:b740:a42::/48"
